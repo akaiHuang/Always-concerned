@@ -7,3 +7,10 @@
 ## 目前內容
 
 - [資料收集](./資料收集/README.md)：100 位合成長者旅程、結構化資料、研究方法、市場與需求分析。
+- [HomeWellness Companion 產品提案與 PoC](./HomeWellness-Companion-Submission/README.md)：HTML／PDF 簡報、Langflow 工作流、macOS App、雙情境影片與語音體驗樣本。
+
+## 產品核心
+
+提醒只是一個功能，真正的價值是改變長輩的行為與感受。HomeWellness Companion 的目的不是只叫長者吃藥，而是陪他完成這次用藥，並留下可持續觀察的健康與行為資料。
+
+熟悉的自己或家人聲音，是 AI 時代才可能出現的陪伴介面；任何擬真語音使用都必須以長者與聲音擁有者的主動同意、用途限定、可撤回、可刪除及安全保存為前提。

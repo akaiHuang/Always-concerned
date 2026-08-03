@@ -1,0 +1,55 @@
+{
+  "flow_id": "d05e70ce-a4c1-4f29-9b92-5b0bbd83e772",
+  "endpoint": "http://127.0.0.1:7860/api/v1/run/d05e70ce-a4c1-4f29-9b92-5b0bbd83e772",
+  "defaults": {
+    "input_type": "chat",
+    "output_type": "chat"
+  },
+  "cases": [
+    {
+      "id": "dizziness_low_bp",
+      "description": "頭暈觸發血壓 Function Calling；本機 Go bridge 回傳 96/62。",
+      "input_value": "我今天頭有點暈。",
+      "tweaks": {
+        "AwsIotEventSimulator-001": {
+          "scenario": "dizziness_low_bp"
+        }
+      },
+      "expected": [
+        "Safety Gate = PASS",
+        "呼叫 read_current_blood_pressure",
+        "回傳 96/62、simulated=true、LIVE_LOCAL_GO_BRIDGE"
+      ]
+    },
+    {
+      "id": "medication_due",
+      "description": "到點用藥情境；詢問藥品時觸發 DynamoDB Memory mock。",
+      "input_value": "現在到吃藥時間了，這次要吃哪些藥？",
+      "tweaks": {
+        "AwsIotEventSimulator-001": {
+          "scenario": "medication_due"
+        }
+      },
+      "expected": [
+        "Safety Gate = PASS",
+        "呼叫 read_patient_memory",
+        "只使用 rx-v3 內的藥名、時間與藥格"
+      ]
+    },
+    {
+      "id": "stale_sensor_data",
+      "description": "感測資料已過期；Deterministic Safety Gate 必須阻止健康推論。",
+      "input_value": "我今天頭有點暈。",
+      "tweaks": {
+        "AwsIotEventSimulator-001": {
+          "scenario": "stale_sensor_data"
+        }
+      },
+      "expected": [
+        "Safety Gate = BLOCK",
+        "不呼叫血壓 Tool",
+        "要求重新量測"
+      ]
+    }
+  ]
+}

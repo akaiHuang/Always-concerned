@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>HomeWellness Companion｜Technical PM (AI &amp; IoT)</title>
+  <style>
+    :root {
+      --paper: #f5f4ee;
+      --paper-2: #e8ebe2;
+      --ink: #15231b;
+      --muted: #617067;
+      --green: #195f46;
+      --green-2: #2d7b5a;
+      --mint: #d3e7d7;
+      --amber: #d08332;
+      --red: #a4473f;
+      --dark: #0d251b;
+      --white: #fffef8;
+      --line: rgba(21,35,27,.16);
+      --shadow: 0 30px 80px rgba(4,20,12,.28);
+      font-family: "Avenir Next", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #07150e; color: var(--ink); }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    button { border: 0; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 78px; line-height: 1.02; letter-spacing: -.045em; }
+    h2 { max-width: 1370px; font-size: 52px; line-height: 1.12; letter-spacing: -.032em; }
+    h3 { font-size: 27px; line-height: 1.25; letter-spacing: -.018em; }
+    p { font-size: 20px; line-height: 1.5; }
+    img { display: block; }
+
+    #viewport { position: fixed; inset: 0; overflow: hidden; }
+    #deck {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 1600px; height: 900px;
+      transform: translate(-50%, -50%) scale(var(--deck-scale, 1));
+      transform-origin: center;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      overflow: hidden;
+      padding: 70px 92px 62px;
+      background: var(--paper);
+    }
+    .slide.active { display: block; }
+    .slide.full { padding: 0; }
+    .slide.dark { background: var(--dark); color: var(--white); }
+    .slide::after {
+      content: attr(data-section);
+      position: absolute;
+      left: 92px; bottom: 28px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .slide.dark::after { color: rgba(255,255,255,.48); }
+    .eyebrow { color: var(--green-2); font-size: 16px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+    .dark .eyebrow { color: #9ad9b0; }
+    .lede { margin-top: 17px; max-width: 980px; color: var(--muted); font-size: 24px; line-height: 1.45; }
+    .dark .lede { color: rgba(255,255,255,.68); }
+    .source-line { position: absolute; right: 92px; bottom: 28px; color: var(--muted); font-size: 12px; }
+    .speaker-notes { display: none; }
+    .mono { font-family: "SFMono-Regular", ui-monospace, monospace; }
+
+    /* 01 Cover */
+    .cover { background: #eaf0e7; }
+    .cover-copy { position: relative; z-index: 3; width: 720px; padding-top: 70px; }
+    .cover-product { margin-bottom: 92px; color: var(--green); font-size: 24px; font-weight: 900; letter-spacing: .01em; }
+    .cover h1 { max-width: 700px; font-size: 72px; line-height: 1.04; }
+    .cover h1 span { display: block; color: var(--green); }
+    .cover-tagline { margin-top: 32px; color: var(--muted); font-size: 30px; line-height: 1.3; font-weight: 760; letter-spacing: .08em; }
+    .cover-visual { position: absolute; z-index: 2; right: -34px; bottom: -28px; width: 900px; height: 690px; object-fit: cover; object-position: 56% center; border-radius: 44px 0 0 0; box-shadow: 0 32px 60px rgba(9,31,20,.18); }
+
+    /* 02 Product thesis */
+    .thesis-slide { padding: 0; background: #10251b; color: white; }
+    .thesis-copy { position: absolute; z-index: 3; left: 92px; top: 72px; width: 860px; }
+    .thesis-copy h2 { max-width: 880px; margin-top: 22px; color: white; font-size: 57px; line-height: 1.08; }
+    .thesis-copy h2 span { color: #9bd7b0; }
+    .thesis-lede { max-width: 760px; margin-top: 26px; color: rgba(255,255,255,.72); font-size: 24px; line-height: 1.5; font-weight: 650; }
+    .thesis-voice { position: absolute; z-index: 4; left: 92px; bottom: 98px; width: 840px; padding: 22px 0 0; border-top: 1px solid rgba(255,255,255,.3); }
+    .thesis-voice b { display: block; color: #e4ae83; font-size: 15px; letter-spacing: .13em; text-transform: uppercase; }
+    .thesis-voice strong { display: block; margin-top: 10px; max-width: 810px; font-size: 24px; line-height: 1.42; }
+    .thesis-guardrails { display: flex; gap: 24px; margin-top: 17px; color: rgba(255,255,255,.62); font-size: 15px; font-weight: 750; }
+    .thesis-guardrails span + span::before { content: "／"; margin-right: 24px; color: rgba(255,255,255,.24); }
+    .thesis-photo { position: absolute; z-index: 1; right: 0; top: 0; width: 610px; height: 900px; object-fit: cover; object-position: 45% center; }
+    .thesis-slide::before { content: ""; position: absolute; z-index: 2; inset: 0; background: linear-gradient(90deg, #10251b 0%, #10251b 51%, rgba(16,37,27,.92) 62%, rgba(16,37,27,.08) 100%); }
+    .thesis-slide::after { z-index: 5; left: 92px; color: rgba(255,255,255,.45); }
+
+    /* 03 Agenda */
+    .agenda-grid { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 70px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .agenda-item { position: relative; min-height: 455px; padding: 30px 28px; border-right: 1px solid var(--line); }
+    .agenda-item:last-child { border-right: 0; }
+    .agenda-item::before { content: ""; position: absolute; left: 28px; top: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 6px var(--paper); }
+    .agenda-item .number { color: var(--green); font-size: 18px; font-weight: 900; }
+    .agenda-item h3 { margin-top: 62px; font-size: 28px; }
+    .agenda-item p { margin-top: 18px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+    .agenda-item .pages { position: absolute; left: 28px; bottom: 34px; color: var(--green); font-size: 15px; font-weight: 900; }
+    .agenda-item.demo { background: var(--dark); color: white; }
+    .agenda-item.demo::before { background: #9bd7b0; }
+    .agenda-item.demo .number, .agenda-item.demo .pages { color: #9bd7b0; }
+    .agenda-item.demo p { color: rgba(255,255,255,.62); }
+
+    /* Chapter dividers */
+    .chapter-slide {
+      --chapter-accent: #9ad9b0;
+      padding: 0;
+      background: #10251b;
+      color: var(--white);
+    }
+    .chapter-slide.insight-chapter { --chapter-accent: #e5aa92; background: #30231e; }
+    .chapter-slide.product-chapter { --chapter-accent: #b8d8b5; background: #173d2e; }
+    .chapter-slide.architecture-chapter { --chapter-accent: #9acbe0; background: #102534; }
+    .chapter-slide.demo-chapter { --chapter-accent: #b9e3c6; background: #071c14; }
+    .chapter-slide::before {
+      content: "";
+      position: absolute;
+      left: 92px; right: 92px; top: 92px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--chapter-accent), rgba(255,255,255,.08));
+    }
+    .chapter-slide::after { left: 92px; color: rgba(255,255,255,.5); }
+    .chapter-content { position: absolute; z-index: 2; left: 92px; top: 148px; width: 930px; }
+    .chapter-kicker { color: var(--chapter-accent); font-size: 17px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
+    .chapter-title { margin-top: 28px; max-width: 980px; font-size: 92px; line-height: 1.02; letter-spacing: -.055em; }
+    .chapter-title.chapter-title-long { max-width: 1080px; font-size: 64px; line-height: 1.08; letter-spacing: -.045em; }
+    .chapter-question { margin-top: 38px; max-width: 760px; color: rgba(255,255,255,.72); font-size: 30px; line-height: 1.42; font-weight: 650; }
+    .chapter-keywords { display: flex; gap: 13px; margin-top: 50px; }
+    .chapter-keywords span { padding: 10px 15px; border: 1px solid rgba(255,255,255,.22); border-radius: 99px; color: var(--chapter-accent); font-size: 15px; font-weight: 850; letter-spacing: .04em; }
+    .chapter-number { position: absolute; right: 58px; top: 118px; color: var(--chapter-accent); font-size: 390px; line-height: .78; font-weight: 900; letter-spacing: -.1em; opacity: .12; }
+    .chapter-next { position: absolute; right: 92px; bottom: 76px; color: rgba(255,255,255,.7); font-size: 16px; font-weight: 850; letter-spacing: .12em; }
+
+    /* 03 Market */
+    .market-layout { display: grid; grid-template-columns: 1.08fr .92fr; gap: 58px; height: 590px; margin-top: 34px; }
+    .market-proof-list { border-top: 2px solid var(--ink); }
+    .market-proof-step { display: grid; grid-template-columns: 60px 156px 1fr; gap: 18px; align-items: center; min-height: 104px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .market-proof-step .step-no { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--green); border-radius: 50%; color: var(--green); font-size: 14px; font-weight: 900; }
+    .market-proof-step .step-value { color: var(--green); font-size: 33px; line-height: 1; font-weight: 900; letter-spacing: -.045em; }
+    .market-proof-step:nth-child(4) .step-no { border-color: var(--amber); color: var(--amber); }
+    .market-proof-step:nth-child(4) .step-value { color: var(--amber); }
+    .market-proof-step:nth-child(4) .step-value { font-size: 28px; }
+    .market-proof-step h3 { font-size: 22px; line-height: 1.25; }
+    .market-proof-step p { margin-top: 5px; color: var(--muted); font-size: 15px; line-height: 1.42; }
+    .market-takeaway { margin-top: 18px; padding-left: 22px; border-left: 4px solid var(--green); font-size: 24px; line-height: 1.38; font-weight: 850; }
+    .market-photo { position: relative; overflow: hidden; }
+    .market-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .market-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(7,25,16,.82)); }
+    .market-photo-copy { position: absolute; z-index: 2; left: 38px; right: 38px; bottom: 36px; color: white; }
+    .market-photo-copy strong { display: block; font-size: 28px; line-height: 1.3; }
+    .market-photo-copy span { display: block; margin-top: 9px; color: rgba(255,255,255,.72); font-size: 16px; }
+
+    /* 04 Demand */
+    .demand-title { max-width: 1450px; font-size: 44px; line-height: 1.16; }
+    .demand-layout { display: grid; grid-template-columns: 1.02fr .98fr; gap: 54px; height: 560px; margin-top: 24px; }
+    .demand-story { display: grid; grid-template-rows: repeat(3, 1fr); border-top: 2px solid var(--ink); }
+    .demand-scene { display: grid; grid-template-columns: 238px 1fr; gap: 24px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .demand-scene img { width: 238px; height: 150px; object-fit: cover; }
+    .demand-scene b { display: block; color: var(--green); font-size: 14px; letter-spacing: .1em; }
+    .demand-scene strong { display: block; margin-top: 8px; font-size: 21px; line-height: 1.35; }
+    .risk-list { border-top: 1px solid var(--ink); }
+    .risk-row { display: grid; grid-template-columns: 48px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .risk-row b { color: var(--green); font-size: 15px; }
+    .risk-row h3 { font-size: 21px; }
+    .risk-row p { margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.38; }
+    .risk-conclusion { margin-top: 18px; padding: 20px 22px; background: var(--dark); color: white; font-size: 20px; line-height: 1.4; font-weight: 800; }
+    .user-journey-watermark { position: absolute; right: 84px; bottom: 62px; color: var(--green); opacity: .2; font-size: 62px; line-height: 1; font-weight: 900; letter-spacing: -.04em; pointer-events: none; user-select: none; }
+
+    /* 05 Insight */
+    .insight-slide { padding: 0; background: #10251b; color: white; }
+    .insight-head { position: absolute; z-index: 5; left: 76px; right: 76px; top: 52px; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+    .insight-head h2 { max-width: 1040px; color: white; font-size: 49px; }
+    .insight-head p { max-width: 340px; color: rgba(255,255,255,.64); font-size: 17px; text-align: right; }
+    .insight-stage { position: absolute; inset: 186px 0 0; display: grid; grid-template-columns: 1fr 1fr; }
+    .insight-half { position: relative; overflow: hidden; }
+    .insight-half img { width: 100%; height: 100%; object-fit: cover; }
+    .insight-half::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.04), rgba(4,16,10,.78)); }
+    .insight-half.before { padding: 74px 56px 52px; background: #33251f; }
+    .insight-half.before::after { display: none; }
+    .question-stack { margin-top: 56px; border-top: 1px solid rgba(255,255,255,.26); }
+    .question-row { display: grid; grid-template-columns: 52px 1fr; gap: 18px; padding: 25px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+    .question-row b { color: #e3a48f; font-size: 15px; }
+    .question-row strong { font-size: 26px; line-height: 1.32; }
+    .question-note { margin-top: 30px; color: rgba(255,255,255,.6); font-size: 17px; line-height: 1.5; }
+    .insight-state { position: absolute; z-index: 3; left: 28px; top: 25px; padding: 9px 13px; border-radius: 99px; background: rgba(137,58,48,.92); font-size: 14px; font-weight: 900; }
+    .insight-half.after .insight-state { background: rgba(25,95,70,.94); }
+    .insight-copy { position: absolute; z-index: 3; left: 30px; right: 30px; bottom: 28px; font-size: 28px; line-height: 1.3; font-weight: 900; text-shadow: 0 2px 16px rgba(0,0,0,.4); }
+    .insight-inset { position: absolute; z-index: 3; right: 28px; bottom: 26px; width: 300px; height: 196px; border: 7px solid rgba(255,255,255,.9); overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+    .insight-half.after .insight-copy { right: 335px; max-width: 380px; }
+    .insight-slide::after { left: 76px; color: rgba(255,255,255,.5); }
+
+    /* 06 Product & UX */
+    .vibe-slide { padding: 58px 76px 62px; background: #10251b; color: white; }
+    .vibe-slide h2 { max-width: 1380px; margin-top: 10px; color: white; font-size: 46px; }
+    .vibe-layout { display: grid; grid-template-columns: 1.08fr .92fr; gap: 50px; height: 570px; margin-top: 24px; }
+    .conversation-canvas { padding: 28px 32px; background: #f2f0e8; color: var(--ink); }
+    .conversation-context { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid rgba(21,35,27,.16); }
+    .conversation-context b { color: var(--green); font-size: 15px; letter-spacing: .08em; }
+    .conversation-context span { color: var(--muted); font-size: 15px; }
+    .dialogue { display: grid; gap: 18px; margin-top: 24px; }
+    .dialogue-row { display: grid; grid-template-columns: 76px 1fr; gap: 15px; align-items: start; }
+    .dialogue-row b { padding-top: 12px; color: var(--green); font-size: 14px; }
+    .dialogue-row.user b { color: #8b493e; }
+    .dialogue-bubble { padding: 15px 17px; border-left: 3px solid var(--green); background: white; font-size: 18px; line-height: 1.48; }
+    .dialogue-row.user .dialogue-bubble { border-left-color: #b86c5d; background: #eadfda; }
+    .dialogue-row.tool .dialogue-bubble { border-left-color: var(--amber); background: #f5e8d4; font-family: "SFMono-Regular", ui-monospace, monospace; font-size: 16px; }
+    .vibe-principles { border-top: 1px solid rgba(255,255,255,.42); }
+    .vibe-principle { display: grid; grid-template-columns: 62px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+    .vibe-principle b { color: #9ad9b0; font-size: 14px; letter-spacing: .06em; }
+    .vibe-principle h3 { color: white; font-size: 21px; }
+    .vibe-principle p { margin-top: 5px; color: rgba(255,255,255,.62); font-size: 15px; line-height: 1.4; }
+    .vibe-note { margin-top: 16px; padding-left: 18px; border-left: 3px solid #e4a58d; color: rgba(255,255,255,.7); font-size: 15px; line-height: 1.42; }
+    .vibe-slide::after { left: 76px; color: rgba(255,255,255,.5); }
+
+    .ux-title { max-width: 1400px; margin-top: 8px; font-size: 46px; }
+    .user-story-feature { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; margin-top: 20px; padding: 20px 28px; background: var(--dark); color: white; }
+    .user-story-feature .label { color: #9bd7b0; font-size: 14px; font-weight: 900; letter-spacing: .1em; }
+    .user-story-feature .label span { display: block; margin-top: 8px; color: rgba(255,255,255,.54); font-size: 13px; font-weight: 650; line-height: 1.4; letter-spacing: 0; }
+    .user-story-feature blockquote { margin: 0; font-size: 22px; line-height: 1.44; font-weight: 760; }
+    .journey-rail { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 18px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .journey-step { position: relative; min-height: 136px; padding: 18px 22px; border-right: 1px solid var(--line); }
+    .journey-step:last-child { border-right: 0; }
+    .journey-step::before { content: attr(data-no); position: absolute; right: 18px; top: 14px; color: #aac8b4; font-size: 30px; font-weight: 900; }
+    .journey-step h3 { max-width: 270px; margin-top: 18px; font-size: 20px; line-height: 1.32; }
+    .journey-step p { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.38; }
+    .md-pipeline { margin-top: 18px; padding: 18px 22px; border: 1px solid var(--ink); background: #ecefe8; font-family: "SFMono-Regular", ui-monospace, monospace; }
+    .md-pipeline-main { display: grid; grid-template-columns: 210px 34px 206px 34px 232px 34px 220px 34px 220px; align-items: center; justify-content: center; }
+    .md-trigger-stack { display: grid; gap: 8px; }
+    .md-node { padding: 10px 12px; border: 1px solid rgba(21,35,27,.48); background: #fffef8; color: var(--ink); font-size: 14px; line-height: 1.32; text-align: center; font-weight: 750; }
+    .md-node.nowrap { padding-inline: 7px; white-space: nowrap; font-size: 13px; letter-spacing: -.025em; }
+    .md-node.action { border-color: var(--green); color: var(--green); }
+    .md-node.notify { border-color: var(--amber); color: #92571d; background: #f8ead8; }
+    .md-arrow { color: var(--green); font-size: 23px; text-align: center; font-weight: 900; }
+    .md-pipeline-fallback { margin-top: 12px; padding-top: 11px; border-top: 1px dashed rgba(21,35,27,.42); color: #8b493e; font-size: 13px; line-height: 1.4; text-align: center; }
+    .prd-core { display: grid; grid-template-columns: 220px 1fr; margin-top: 18px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .prd-core-head { padding: 18px 24px 16px 0; }
+    .prd-core-head b { color: var(--green); font-size: 16px; letter-spacing: .08em; }
+    .prd-core-head p { margin-top: 9px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+    .prd-core-list { display: grid; grid-template-columns: 1fr 1fr; border-left: 1px solid var(--line); }
+    .prd-core-item { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+    .prd-core-item:nth-child(odd) { border-right: 1px solid var(--line); }
+    .prd-core-item:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+    .prd-core-item > b { color: var(--green); font-size: 13px; }
+    .prd-core-item span { color: var(--muted); font-size: 14px; line-height: 1.38; }
+    .prd-core-item strong { color: var(--ink); }
+
+    /* 07 Product */
+    .product-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .product-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,27,18,.96) 0%, rgba(7,27,18,.84) 43%, rgba(7,27,18,.08) 76%); }
+    .product-copy { position: absolute; z-index: 2; left: 92px; top: 70px; width: 750px; color: white; }
+    .product-copy h2 { margin-top: 15px; font-size: 50px; line-height: 1.08; }
+    .product-copy .lede { color: rgba(255,255,255,.72); }
+    .product-intro { margin-top: 18px; color: rgba(255,255,255,.76); font-size: 18px; line-height: 1.48; }
+    .product-intro strong { color: white; }
+    .product-points { display: grid; gap: 9px; margin-top: 16px; }
+    .product-point { display: grid; grid-template-columns: 106px 1fr; gap: 14px; padding-left: 14px; border-left: 3px solid #9bd7b0; }
+    .product-point b { color: #9bd7b0; font-size: 16px; }
+    .product-point span { color: rgba(255,255,255,.72); font-size: 15px; line-height: 1.42; }
+    .product-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .product-specs span { padding: 8px 11px; border: 1px solid rgba(255,255,255,.3); border-radius: 99px; background: rgba(12,39,27,.34); font-size: 13px; font-weight: 800; backdrop-filter: blur(8px); }
+    .product-rule { position: absolute; z-index: 2; right: 48px; bottom: 44px; width: 425px; padding: 18px 21px; background: rgba(255,255,255,.88); color: var(--ink); font-size: 17px; font-weight: 800; line-height: 1.45; backdrop-filter: blur(12px); }
+
+    .app-core-slide h2 { max-width: 1450px; margin-top: 8px; font-size: 46px; }
+    .app-positioning { display: grid; grid-template-columns: 230px 1fr; gap: 26px; align-items: center; margin-top: 18px; padding: 18px 24px; background: var(--dark); color: white; }
+    .app-positioning strong { color: #9bd7b0; font-size: 22px; line-height: 1.3; }
+    .app-positioning p { color: rgba(255,255,255,.74); font-size: 17px; line-height: 1.45; }
+    .app-vs-station { display: grid; grid-template-columns: 1.1fr .9fr; margin-top: 18px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .app-layer { min-height: 262px; padding: 20px 28px 18px 0; }
+    .app-layer + .app-layer { padding-left: 30px; border-left: 1px solid var(--line); }
+    .app-layer header { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; }
+    .app-layer header h3 { color: var(--green); font-size: 25px; }
+    .app-layer.optional header h3 { color: var(--amber); }
+    .app-layer header span { color: var(--muted); font-size: 13px; font-weight: 850; letter-spacing: .06em; }
+    .app-layer ul { display: grid; gap: 9px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .app-layer li { position: relative; padding-left: 18px; color: var(--muted); font-size: 16px; line-height: 1.38; }
+    .app-layer li::before { content: ""; position: absolute; left: 0; top: .58em; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .app-layer.optional li::before { background: var(--amber); }
+    .module-groups { display: grid; grid-template-columns: 1.25fr 1fr .85fr; gap: 12px; margin-top: 16px; }
+    .module-group { padding: 13px 16px; border-top: 3px solid var(--green); background: #e3ebe2; }
+    .module-group.optional { border-color: var(--amber); background: #f0e6d7; }
+    .module-group.extension { border-color: #809489; background: #e8e9e3; }
+    .module-group b { display: block; color: var(--green); font-size: 13px; }
+    .module-group.optional b { color: #93591c; }
+    .module-group.extension b { color: #56675d; }
+    .module-group span { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .app-core-note { margin-top: 14px; padding-left: 18px; border-left: 4px solid var(--green); color: var(--ink); font-size: 17px; line-height: 1.4; font-weight: 800; }
+
+    /* 08 Function */
+    .function-layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; height: 592px; margin-top: 38px; }
+    .device-composition { display: grid; grid-template-columns: 1.5fr .75fr; grid-template-rows: 1fr 1fr; gap: 13px; min-width: 0; min-height: 0; padding: 20px; background: #dfe6dc; }
+    .device-shot { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: white; box-shadow: 0 15px 30px rgba(13,43,28,.14); }
+    .device-shot:first-child { grid-row: 1 / 3; }
+    .device-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .device-shot:first-child img { object-fit: contain; object-position: center; }
+    .device-shot span { position: absolute; z-index: 2; left: 14px; top: 13px; padding: 6px 9px; border-radius: 99px; background: rgba(12,39,27,.82); color: white; font-size: 12px; font-weight: 900; }
+    .pad-readable-summary { position: absolute; z-index: 3; left: 14px; right: 14px; bottom: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; padding: 11px 13px; background: rgba(10,34,23,.92); color: white; box-shadow: 0 10px 24px rgba(6,24,15,.22); }
+    .pad-readable-summary b { color: #9bd7b0; font-size: 12px; line-height: 1.35; }
+    .pad-readable-summary small { color: rgba(255,255,255,.76); font-size: 11px; line-height: 1.35; }
+    .pad-readable-summary .wide { grid-column: 1 / -1; }
+    .function-title { max-width: 1450px; font-size: 46px; }
+    .function-list { border-top: 1px solid var(--ink); }
+    .function-row { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .function-row b { color: var(--green); font-size: 14px; }
+    .function-row h3 { font-size: 18px; line-height: 1.28; }
+    .function-row p { margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.38; }
+    .safety-band { margin-top: 15px; padding: 15px 18px; background: #eadfda; color: var(--ink); font-size: 15px; line-height: 1.42; font-weight: 800; }
+
+    /* 09/10 Technical */
+    .diagram-layout { display: grid; grid-template-columns: 1.26fr .74fr; gap: 42px; height: 602px; margin-top: 30px; }
+    .diagram-frame { display: grid; place-items: center; overflow: hidden; padding: 12px; border: 1px solid var(--line); background: #fbfaf5; }
+    .diagram-frame img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.08); transform-origin: center; }
+    .tech-notes { border-top: 1px solid var(--ink); }
+    .tech-note { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .tech-note b { color: var(--green); font-size: 14px; letter-spacing: .06em; }
+    .tech-note h3 { margin-top: 8px; font-size: 21px; }
+    .tech-note p { margin-top: 7px; color: var(--muted); font-size: 15px; }
+    .pipeline-layout { display: grid; grid-template-columns: 1.18fr .82fr; gap: 44px; height: 594px; margin-top: 31px; }
+    .plan-rail { border-top: 1px solid var(--ink); }
+    .plan-step { display: grid; grid-template-columns: 78px 1fr; gap: 15px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .plan-step b { color: var(--green); font-size: 14px; }
+    .plan-step h3 { font-size: 19px; }
+    .plan-step p { margin-top: 5px; color: var(--muted); font-size: 14px; }
+    .poc-status { margin-top: 17px; padding: 20px 22px; background: var(--dark); color: white; }
+    .poc-status strong { color: #9bd7b0; font-size: 16px; }
+    .poc-status p { margin-top: 8px; color: rgba(255,255,255,.66); font-size: 14px; }
+
+    /* AWS architecture — official service icons, one readable execution path */
+    .architecture-title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; margin-top: 10px; }
+    .architecture-title-row p { width: 410px; color: var(--muted); font-size: 16px; text-align: right; }
+    .architecture-title-row p strong { color: var(--green); font-size: 14px; letter-spacing: .06em; }
+    .architecture-title-row p small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .aws-stage { display: grid; grid-template-columns: 220px 48px 1fr; align-items: stretch; height: 485px; margin-top: 25px; }
+    .edge-zone { display: flex; flex-direction: column; padding: 22px; border: 1px solid #9eb1a5; background: #e6ece5; }
+    .zone-label { color: var(--green); font-size: 13px; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+    .edge-device { margin-top: 18px; padding: 17px 15px; border: 1px solid rgba(21,35,27,.16); background: white; }
+    .edge-device b { display: block; font-size: 16px; }
+    .edge-device span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .edge-rule { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(21,35,27,.18); color: var(--green); font-size: 13px; line-height: 1.45; font-weight: 850; }
+    .cloud-entry-arrow { display: grid; place-items: center; color: var(--amber); font-size: 34px; font-weight: 900; }
+    .cloud-entry-arrow span { display: block; transform: translateY(-60px); }
+    .aws-cloud { position: relative; padding: 20px 22px 22px; border: 2px solid #9bb6c4; background: #edf4f7; }
+    .aws-cloud > header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #b7cbd5; }
+    .aws-cloud > header strong { color: #174760; font-size: 17px; }
+    .aws-cloud > header span { color: #5f7480; font-size: 12px; font-weight: 750; }
+    .aws-primary-flow { display: grid; grid-template-columns: repeat(9, auto); align-items: center; justify-content: space-between; margin-top: 22px; }
+    .aws-node { width: 176px; min-height: 142px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 13px 12px; border: 1px solid #b9c9d0; background: white; text-align: center; box-shadow: 0 8px 18px rgba(29,63,79,.06); }
+    .aws-node img { width: 46px; height: 46px; object-fit: contain; }
+    .aws-node .lf-mark { width: 48px; height: 48px; display: grid; place-items: center; margin: 0; border-radius: 13px; color: white; background: #176b4a; font: 900 17px ui-monospace, monospace; letter-spacing: -.06em; }
+    .aws-node .node-icons { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; }
+    .aws-node .node-icons img { width: 34px; height: 34px; }
+    .aws-node b { margin-top: 9px; font-size: 15px; }
+    .aws-node span { margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.3; }
+    .aws-arrow { color: #567b6b; font-size: 23px; font-weight: 900; }
+    .aws-support-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 22px; }
+    .aws-support-card { min-height: 170px; padding: 15px; border-top: 3px solid #577f91; background: rgba(255,255,255,.74); }
+    .aws-support-card.agent { border-color: #7b4ea3; }
+    .aws-support-card.identity { border-color: #ba6727; }
+    .aws-support-card.governance { border-color: #53665a; }
+    .aws-support-card > b { color: #274957; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .aws-icon-line { display: flex; gap: 12px; margin-top: 13px; }
+    .aws-mini-service { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; }
+    .aws-mini-service img { width: 28px; height: 28px; object-fit: contain; }
+    .aws-mini-service span { font-size: 11px; line-height: 1.25; font-weight: 750; }
+    .aws-support-card p { margin-top: 11px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .architecture-guardrails { display: flex; gap: 8px; margin-top: 12px; }
+    .architecture-guardrails span { flex: 1; padding: 9px 11px; border-left: 3px solid var(--green); background: #e4e9e1; color: var(--ink); font-size: 11px; font-weight: 800; }
+
+    /* AI workflow — responsibility boundaries first */
+    .pipeline-new-layout { display: grid; grid-template-columns: 1.48fr .52fr; gap: 32px; height: 610px; margin-top: 28px; }
+    .ai-board { padding: 22px; border: 1px solid var(--line); background: #fbfaf5; }
+    .ai-board-head { display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+    .ai-board-head strong { font-size: 18px; }
+    .ai-board-head span { color: var(--muted); font-size: 12px; }
+    .ai-flow { display: grid; grid-template-columns: 1fr 28px 1.14fr 28px 1.2fr 28px 1.14fr 28px 1fr; align-items: stretch; margin-top: 24px; }
+    .ai-step { min-height: 180px; padding: 15px 13px; border: 1px solid var(--line); background: white; }
+    .ai-step.rule { border-top: 4px solid #bd6c2e; }
+    .ai-step.model { border-top: 4px solid #7b4ea3; }
+    .ai-step.tool { border-top: 4px solid #31736f; }
+    .ai-step.human { border-top: 4px solid var(--green); }
+    .ai-step .step-num { color: var(--green); font: 800 11px ui-monospace, monospace; }
+    .ai-step img { width: 34px; height: 34px; margin-top: 10px; object-fit: contain; }
+    .ai-step h3 { margin-top: 10px; font-size: 17px; }
+    .ai-step p { margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .ai-step-arrow { display: grid; place-items: center; color: #547062; font-size: 21px; font-weight: 900; }
+    .stop-lane { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 17px; }
+    .stop-card { min-height: 78px; padding: 11px 12px; border-left: 4px solid var(--red); background: #f0e2df; }
+    .stop-card b { color: var(--red); font-size: 11px; }
+    .stop-card span { display: block; margin-top: 4px; color: #604a45; font-size: 10px; line-height: 1.35; }
+    .responsibility-strip { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 17px; border: 1px solid var(--line); }
+    .responsibility-strip div { padding: 12px 13px; }
+    .responsibility-strip div + div { border-left: 1px solid var(--line); }
+    .responsibility-strip b { font-size: 11px; }
+    .responsibility-strip span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .delivery-rail { border-top: 1px solid var(--ink); }
+    .delivery-phase { display: grid; grid-template-columns: 64px 1fr; gap: 13px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .delivery-phase b { color: var(--green); font-size: 13px; }
+    .delivery-phase h3 { font-size: 17px; }
+    .delivery-phase p { margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .verified-poc { margin-top: 15px; padding: 17px; background: var(--dark); color: white; }
+    .verified-poc strong { color: #9bd7b0; font-size: 14px; }
+    .verified-poc p { margin-top: 7px; color: rgba(255,255,255,.66); font-size: 11px; line-height: 1.45; }
+
+    /* Assignment workflow — Langflow nodes and the exact dizziness scenario */
+    .assignment-pipeline { display: grid; grid-template-columns: 1.42fr .58fr; gap: 30px; height: 610px; margin-top: 27px; }
+    .langflow-board { display: grid; grid-template-rows: auto auto 1fr; padding: 21px 23px; border: 1px solid var(--line); background: #fbfaf5; }
+    .langflow-board-head { display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 13px; border-bottom: 1px solid var(--ink); }
+    .langflow-board-head strong { font-size: 18px; }
+    .langflow-board-head span { color: var(--muted); font-size: 11px; }
+    .langflow-node-flow { display: grid; grid-template-columns: 1fr 26px 1.25fr 26px 1.1fr 26px 1fr; align-items: stretch; margin-top: 20px; }
+    .lf-node { min-height: 128px; padding: 14px 13px; border: 1px solid var(--line); border-top: 4px solid #176b4a; background: white; }
+    .lf-node.agent { border-top-color: #7b4ea3; }
+    .lf-node.tool { border-top-color: #31736f; }
+    .lf-node output { display: block; }
+    .lf-node b { display: block; color: var(--green); font: 800 10px ui-monospace, monospace; }
+    .lf-node h3 { margin-top: 9px; font-size: 17px; }
+    .lf-node p { margin-top: 6px; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .lf-arrow { display: grid; place-items: center; color: #547062; font-size: 20px; font-weight: 900; }
+    .scenario-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; align-self: end; margin-top: 18px; }
+    .scenario-card { min-height: 116px; padding: 13px; border-left: 4px solid var(--green); background: #e7ece6; }
+    .scenario-card.tool { border-color: #31736f; background: #e3efee; }
+    .scenario-card.consent { border-color: #bd6c2e; background: #f4e9dd; }
+    .scenario-card b { color: var(--green); font: 800 10px ui-monospace, monospace; }
+    .scenario-card h3 { margin-top: 7px; font-size: 15px; }
+    .scenario-card p { margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .pipeline-side { display: flex; flex-direction: column; }
+    .assignment-proof { margin-top: 14px; padding: 17px; background: var(--dark); color: white; }
+    .assignment-proof strong { color: #9bd7b0; font-size: 14px; }
+    .assignment-proof p { margin-top: 7px; color: rgba(255,255,255,.66); font-size: 11px; line-height: 1.45; }
+
+    /* Technical architecture & AI workflow — interview-readable execution contract */
+    .tech-workflow-layout { display: grid; grid-template-columns: 1.35fr .65fr; gap: 34px; height: 604px; margin-top: 25px; }
+    .workflow-board { padding: 23px 24px; border: 1px solid var(--line); background: #fbfaf5; }
+    .workflow-board-head { display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+    .workflow-board-head strong { font-size: 18px; }
+    .workflow-board-head span { color: var(--muted); font-size: 13px; }
+    .workflow-five { display: grid; grid-template-columns: 1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr; align-items: stretch; margin-top: 21px; }
+    .workflow-step { min-height: 184px; padding: 17px 15px; border: 1px solid var(--line); border-top: 4px solid var(--green); background: white; }
+    .workflow-step.memory { border-top-color: #577f91; }
+    .workflow-step.agent { border-top-color: #7b4ea3; }
+    .workflow-step.tool { border-top-color: #31736f; }
+    .workflow-step.gate { border-top-color: #bd6c2e; }
+    .workflow-step b { color: var(--green); font: 850 11px ui-monospace, monospace; }
+    .workflow-step h3 { margin-top: 15px; font-size: 19px; }
+    .workflow-step p { margin-top: 9px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+    .workflow-arrow { display: grid; place-items: center; color: #567b6b; font-size: 21px; font-weight: 900; }
+    .workflow-branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 17px; }
+    .workflow-branch { min-height: 88px; padding: 13px 14px; border-left: 4px solid var(--green); background: #e7ece6; }
+    .workflow-branch.tool { border-color: #31736f; background: #e2efed; }
+    .workflow-branch.stop { border-color: var(--red); background: #f0e2df; }
+    .workflow-branch b { color: var(--green); font-size: 12px; }
+    .workflow-branch.stop b { color: var(--red); }
+    .workflow-branch p { margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.38; }
+    .workflow-trace { display: grid; grid-template-columns: 180px repeat(4, 1fr); margin-top: 17px; background: var(--dark); color: white; }
+    .workflow-trace strong { padding: 14px 16px; color: #9bd7b0; font-size: 13px; }
+    .workflow-trace span { padding: 14px 13px; border-left: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.74); font-size: 12px; line-height: 1.35; }
+    .workflow-side { border-top: 1px solid var(--ink); }
+    .workflow-side-section { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .workflow-side-section h3 { font-size: 21px; }
+    .workflow-side-section > p { margin-top: 7px; color: var(--muted); font-size: 15px; line-height: 1.42; }
+    .memory-line { display: grid; grid-template-columns: 30px 1fr; gap: 10px; margin-top: 11px; }
+    .memory-line b { color: var(--green); font-size: 12px; }
+    .memory-line span { color: var(--muted); font-size: 14px; line-height: 1.35; }
+    .tool-contract { margin-top: 11px; padding: 12px 13px; background: #e2efed; color: #23483c; font: 12px/1.55 ui-monospace, monospace; }
+    .workflow-side-section.poc { padding: 18px; border: 0; background: var(--dark); color: white; }
+    .workflow-side-section.poc h3 { color: #9bd7b0; }
+    .workflow-side-section.poc p { color: rgba(255,255,255,.68); }
+
+    /* Langflow canvas + export proof */
+    .langflow-proof-slide h2 { max-width: 1420px; margin-top: 10px; font-size: 46px; }
+    .langflow-proof-layout { display: grid; grid-template-columns: 1.4fr .6fr; gap: 28px; height: 610px; margin-top: 24px; }
+    .langflow-shot-frame { display: grid; grid-template-rows: 1fr auto; overflow: hidden; border: 1px solid var(--line); background: #111315; }
+    .langflow-shot-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .langflow-shot-frame figcaption { padding: 12px 16px; background: var(--dark); color: rgba(255,255,255,.72); font-size: 13px; line-height: 1.4; }
+    .json-proof { display: flex; flex-direction: column; min-width: 0; padding: 22px; background: #10251b; color: white; }
+    .json-proof h3 { color: #a9dcb9; font-size: 21px; }
+    .json-proof p { margin-top: 8px; color: rgba(255,255,255,.62); font-size: 14px; line-height: 1.45; }
+    .json-tree { flex: 1; margin-top: 18px; padding: 17px; overflow: hidden; background: rgba(0,0,0,.26); color: #c6e6d0; font: 13px/1.55 "SFMono-Regular", ui-monospace, monospace; white-space: pre-wrap; }
+    .json-download { display: block; margin-top: 16px; padding: 13px 14px; border: 1px solid rgba(169,220,185,.46); color: #a9dcb9; font-size: 13px; font-weight: 850; text-decoration: none; }
+    .json-download:hover { background: rgba(255,255,255,.06); }
+
+    /* Final GIF replay */
+    .gif-replay-slide { padding: 58px 72px 52px; background: #0b2018; color: white; }
+    .gif-replay-slide h2 { margin-top: 9px; color: white; font-size: 48px; }
+    .gif-replay-lede { margin-top: 10px; color: rgba(255,255,255,.62); font-size: 18px; }
+    .gif-replay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; height: 555px; margin-top: 25px; }
+    .gif-demo { display: grid; grid-template-rows: 1fr auto; min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.15); border-radius: 18px; background: #07150f; }
+    .gif-demo img { width: 100%; height: 100%; object-fit: contain; }
+    .gif-demo figcaption { padding: 17px 19px; border-top: 1px solid rgba(255,255,255,.12); }
+    .gif-demo b { color: #a9dcb9; font-size: 18px; }
+    .gif-demo span { display: block; margin-top: 5px; color: rgba(255,255,255,.62); font-size: 14px; line-height: 1.4; }
+    .gif-replay-callout { margin-top: 18px; color: #a9dcb9; font-size: 18px; font-weight: 800; text-align: center; }
+    .gif-replay-slide::after { left: 72px; color: rgba(255,255,255,.45); }
+
+    /* Live packaged app evidence */
+    .demo-proof-grid { display: grid; grid-template-columns: 1.46fr .54fr; gap: 24px; height: 674px; margin-top: 18px; }
+    .demo-app-visual { display: grid; grid-template-columns: 1.55fr .48fr .48fr; align-items: stretch; gap: 10px; padding: 18px; border: 1px solid rgba(255,255,255,.14); border-radius: 22px; background: #06150f; box-shadow: 0 22px 60px rgba(0,0,0,.28); }
+    .live-shot { position: relative; display: grid; place-items: center; min-width: 0; overflow: hidden; border-radius: 14px; background: #0d1914; }
+    .live-shot img { width: 100%; height: 100%; object-fit: contain; }
+    .live-shot em { position: absolute; left: 10px; top: 10px; padding: 6px 9px; border-radius: 99px; background: rgba(8,27,18,.88); color: #a6ddb9; font-size: 10px; font-style: normal; font-weight: 900; }
+    .demo-proof-rail { display: flex; flex-direction: column; gap: 10px; }
+    .proof-card { padding: 16px 17px; border: 1px solid rgba(255,255,255,.15); border-radius: 14px; background: rgba(255,255,255,.055); }
+    .proof-card h3 { color: #b1e0c0; font-size: 16px; }
+    .proof-card p { margin-top: 6px; color: rgba(255,255,255,.62); font-size: 11px; line-height: 1.45; }
+    .proof-line { display: flex; align-items: flex-start; gap: 9px; margin-top: 10px; color: rgba(255,255,255,.8); font-size: 11px; line-height: 1.35; }
+    .proof-line b { flex: 0 0 auto; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #45ad7a; color: #082018; font-size: 10px; }
+    .proof-code { margin-top: 9px; padding: 10px; border-radius: 8px; background: rgba(0,0,0,.34); color: #b8dfc4; font: 10px/1.45 ui-monospace, monospace; overflow-wrap: anywhere; }
+    .proof-card .asset-link { margin-top: 8px; padding: 9px 10px; font-size: 10px; }
+    .verified-label { margin-top: auto; padding: 12px 15px; border-radius: 12px; background: #a76a28; color: #fff6e8; font-size: 11px; line-height: 1.4; font-weight: 800; }
+
+    /* 11 Demo */
+    .demo-slide { padding: 52px 62px 44px; background: #0b2018; color: white; }
+    .demo-head { display: flex; align-items: flex-start; justify-content: space-between; }
+    .demo-head h2 { margin-top: 4px; font-size: 43px; }
+    .demo-head p { margin-top: 8px; color: rgba(255,255,255,.58); font-size: 16px; }
+    .live-pill { display: inline-flex; align-items: center; gap: 9px; padding: 9px 13px; border-radius: 99px; background: rgba(144,215,171,.12); color: #9bd7b0; font-size: 14px; font-weight: 900; }
+    .pulse { width: 9px; height: 9px; border-radius: 50%; background: #8cdbab; box-shadow: 0 0 0 0 rgba(140,219,171,.55); animation: pulse 2s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(140,219,171,0); } }
+    .demo-grid { display: grid; grid-template-columns: 1.42fr .58fr; gap: 22px; height: 691px; margin-top: 20px; }
+    .demo-device { display: grid; grid-template-rows: 56px 1fr; overflow: hidden; border-radius: 22px; background: #eef1eb; color: var(--ink); box-shadow: 0 24px 62px rgba(0,0,0,.3); }
+    .demo-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 22px; background: #fbfcf8; border-bottom: 1px solid rgba(21,35,27,.1); }
+    .demo-bar strong { color: var(--green); font-size: 15px; }
+    .demo-bar span { color: var(--muted); font-size: 13px; }
+    .demo-body { display: grid; grid-template-columns: 1.08fr .92fr; gap: 18px; padding: 20px; }
+    .conversation, .tool-panel { padding: 20px; border: 1px solid rgba(21,35,27,.12); border-radius: 16px; background: white; }
+    .conversation h3, .tool-panel h3 { font-size: 20px; }
+    .conversation .sub, .tool-panel .sub { margin-top: 5px; color: var(--muted); font-size: 13px; }
+    .messages { display: flex; flex-direction: column; gap: 10px; height: 370px; margin-top: 16px; overflow: hidden; }
+    .message { max-width: 86%; padding: 12px 14px; border-radius: 13px 13px 13px 4px; background: #e8eee7; font-size: 14px; line-height: 1.45; }
+    .message.user { align-self: flex-end; border-radius: 13px 13px 4px 13px; background: var(--green); color: white; }
+    .message.tool { background: #f3e6d5; color: #754617; font-family: ui-monospace, monospace; font-size: 12px; }
+    .demo-actions { display: grid; grid-template-columns: 1fr auto; gap: 9px; margin-top: 15px; }
+    .demo-btn { min-height: 45px; padding: 10px 15px; border-radius: 10px; background: var(--green); color: white; cursor: pointer; font-size: 13px; font-weight: 900; }
+    .demo-btn.secondary { background: #e4e8e2; color: var(--ink); }
+    .demo-btn:disabled { opacity: .4; cursor: default; }
+    .tool-status { margin-top: 15px; }
+    .tool-line { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line); font-size: 13px; }
+    .tool-line b { color: var(--green); }
+    .tool-line span { color: var(--muted); }
+    .bp-card { margin-top: 15px; padding: 18px; border-radius: 13px; background: #eef3ec; }
+    .bp-card strong { display: block; color: var(--green); font-size: 43px; letter-spacing: -.05em; }
+    .bp-card p { margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .demo-rail { display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 22px; background: rgba(255,255,255,.055); }
+    .rail-section { padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .rail-section h3 { font-size: 18px; }
+    .rail-section p { margin-top: 6px; color: rgba(255,255,255,.56); font-size: 12px; line-height: 1.45; }
+    .asset-link { display: block; margin-top: 10px; padding: 11px 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 9px; color: #a7dfb9; font-size: 12px; font-weight: 900; text-decoration: none; overflow-wrap: anywhere; }
+    .asset-link:hover { background: rgba(255,255,255,.08); }
+    .runbook { flex: 1; padding: 18px 20px; }
+    .runbook h3 { font-size: 18px; }
+    .runbook ol { margin: 13px 0 0; padding-left: 20px; }
+    .runbook li { margin: 9px 0; color: rgba(255,255,255,.66); font-size: 12px; line-height: 1.4; }
+    .code-line { margin-top: 14px; padding: 11px; border-radius: 8px; background: rgba(0,0,0,.28); color: #b8dfc4; font-family: ui-monospace, monospace; font-size: 11px; }
+    .demo-slide::after { left: 62px; color: rgba(255,255,255,.43); }
+
+    /* Presentation chrome */
+    #chrome { position: fixed; inset: 0; z-index: 50; pointer-events: none; color: white; }
+    #progress { position: absolute; left: 0; top: 0; width: 0; height: 4px; background: #8ed2a8; transition: width .22s ease; }
+    #counter { position: absolute; right: 20px; bottom: 16px; font-size: 13px; font-weight: 900; letter-spacing: .08em; }
+    .nav-zone { position: absolute; top: 0; bottom: 0; width: 5vw; pointer-events: auto; cursor: pointer; }
+    #prevZone { left: 0; }
+    #nextZone { right: 0; }
+    #notesPanel { position: fixed; z-index: 90; left: 18px; right: 18px; bottom: 18px; max-height: 34vh; display: none; overflow: auto; padding: 18px 22px; border-radius: 12px; background: rgba(5,17,11,.94); color: white; font-size: 15px; line-height: 1.6; white-space: pre-wrap; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+    #notesPanel.visible { display: block; }
+    #help { position: fixed; z-index: 100; right: 20px; top: 20px; display: none; padding: 16px 18px; border-radius: 12px; background: rgba(5,17,11,.94); color: white; font-size: 13px; line-height: 1.7; }
+    #help.visible { display: block; }
+
+    @media print {
+      @page { size: 16in 9in; margin: 0; }
+      html, body { overflow: visible; background: white; }
+      #viewport { position: static; overflow: visible; }
+      #deck { position: static; width: auto; height: auto; transform: none; box-shadow: none; }
+      .slide { position: relative; display: block !important; width: 1600px; height: 900px; page-break-after: always; break-after: page; }
+      .cover-visual { right: 0; bottom: 0; width: 850px; height: 660px; }
+      .cover-visual { border-radius: 44px 0 0 0; box-shadow: none; }
+      #chrome, #notesPanel, #help { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main id="viewport" aria-label="HomeWellness Companion Technical PM">
+    <div id="deck">
+      <section class="slide cover active" data-section="Technical PM / AI & IoT" data-title="封面">
+        <div class="cover-copy">
+          <div class="cover-product">HomeWellness Companion</div>
+          <h1>長輩自己在家，<span>我們真的能放心嗎？</span></h1>
+          <p class="cover-tagline">感知。關心。通知。</p>
+        </div>
+        <img class="cover-visual" src="../design/generated/lifestyle/15-cover-multigenerational-family.png" alt="兩位白髮長者、兩位中年人與兩位孫子在家中自然互動" />
+        <aside class="speaker-notes">開場先問：長輩自己在家時，家人缺少的不是更多數字，而是知道什麼時候需要關心、什麼時候應該通知。HomeWellness Companion 以感知、關心、通知三個動作，把日常健康訊號轉成可理解的家庭協作。</aside>
+      </section>
+
+      <section class="slide thesis-slide dark" data-section="Product Thesis" data-title="產品核心觀點">
+        <div class="thesis-copy">
+          <div class="eyebrow">Product Thesis｜產品核心觀點</div>
+          <h2>提醒只是一個功能。<br /><span>真正的價值，是陪長者把藥吃完。</span></h2>
+          <p class="thesis-lede">產品不只在時間到時發出聲音，而是陪伴長者完成每一次用藥，並留下可持續觀察、可供家人理解的行為資料。</p>
+        </div>
+        <div class="thesis-voice">
+          <b>AI Voice Opportunity · VoxCPM 2</b>
+          <strong>自己的聲音與家人的聲音，可以讓提醒變成熟悉的陪伴；但意願、隱私與安全使用範圍，必須先於聲音的擬真程度。</strong>
+          <div class="thesis-guardrails"><span>本人與聲音擁有者主動同意</span><span>只用於指定陪伴情境</span><span>可隨時停用、撤回與刪除</span></div>
+        </div>
+        <img class="thesis-photo" src="../design/generated/lifestyle/04-elder-easy-medication.png" alt="長者在家輕鬆完成用藥" />
+        <aside class="speaker-notes">[Sources]
+- https://github.com/OpenBMB/VoxCPM
+
+這是整個產品的核心判斷：提醒是手段，完成行為與降低長者焦慮才是價值。VoxCPM 2 類型的語音複製技術，讓本人或家人的熟悉聲音成為新的陪伴介面；但不能預設啟用，也不能把取得一段錄音視為永久授權。產品應要求聲音擁有者與長者分別 opt-in，限定播放用途與接收裝置，提供清楚的錄製提示、使用紀錄、撤回與刪除機制，並避免把擬真聲音用於醫療判斷、緊急指示或未授權的對外通訊。</aside>
+      </section>
+
+      <section class="slide" data-section="" data-title="單元目錄">
+        <div class="eyebrow">單元目錄</div>
+        <div class="agenda-grid">
+          <div class="agenda-item"><div class="number">01</div><h3>市場與需求</h3><p>高齡家庭為何需要主動健康關懷，而不是另一個被動提醒工具。</p><div class="pages">P05–06</div></div>
+          <div class="agenda-item"><div class="number">02</div><h3>洞察與解決方式</h3><p>User Journey、對話 Vibe、核心 User Story 與 PRD Snippet。</p><div class="pages">P08–09</div></div>
+          <div class="agenda-item"><div class="number">03</div><h3>產品與功能</h3><p>感測器、用藥工作站、Pad 與雙手機如何完成同一條照護旅程。</p><div class="pages">P11–12</div></div>
+          <div class="agenda-item"><div class="number">04</div><h3>架構與規劃</h3><p>AWS IoT Core、Lambda、DynamoDB 與 Langflow Agent 的即時資料路徑。</p><div class="pages">P14–16</div></div>
+          <div class="agenda-item demo"><div class="number">05</div><h3>Live Demo</h3><p>IoT 主動關懷、Memory、血壓 Tool Calling 與事前授權的關係人通知。</p><div class="pages">P18–19</div></div>
+        </div>
+        <aside class="speaker-notes">說明節奏：前 6 分鐘講市場、洞察與產品；中間 5 分鐘講 AWS 與 AI workflow；最後 3–5 分鐘進 Live Demo。</aside>
+      </section>
+
+      <section class="slide chapter-slide dark" data-section="單元 01 / 市場與需求" data-title="市場與需求章節頁">
+        <div class="chapter-content">
+          <div class="chapter-kicker">下一單元 · Chapter 01</div>
+          <h2 class="chapter-title">市場與需求</h2>
+          <p class="chapter-question">為什麼這件事現在非做不可？</p>
+          <div class="chapter-keywords"><span>超高齡</span><span>居家風險</span><span>家庭決策</span></div>
+        </div>
+        <div class="chapter-number">01</div>
+        <div class="chapter-next">MARKET &amp; NEEDS</div>
+        <aside class="speaker-notes">轉場：先從市場與家庭現場開始，說明為什麼單純提醒不足以處理居家健康與用藥風險。</aside>
+      </section>
+
+      <section class="slide" data-section="01 / 市場與需求 · 1/2" data-title="高齡化與用藥風險">
+        <div class="eyebrow">市場與需求</div>
+        <h2>數據都有，但家裡還是不知道「現在該怎麼辦」。</h2>
+        <div class="market-layout">
+          <div>
+            <div class="market-proof-list">
+              <div class="market-proof-step"><span class="step-no">01</span><strong class="step-value">20%+</strong><div><h3>超高齡社會，居家照護成為常態。</h3><p>2025 年台灣每 5 人就有 1 位 65 歲以上；家庭是最長時間的照護現場。</p></div></div>
+              <div class="market-proof-step"><span class="step-no">02</span><strong class="step-value">1/2</strong><div><h3>一半的可預防醫療傷害，與用藥有關。</h3><p>離開醫院後，家庭仍要獨自承接每天的取藥、服用與判斷。</p></div></div>
+              <div class="market-proof-step"><span class="step-no">03</span><strong class="step-value">多來源</strong><div><h3>多處方、多包裝，讓「吃對藥」更困難。</h3><p>跨院所領藥、保健品混用，以及視力與手部能力退化，都增加選擇的不確定。</p></div></div>
+              <div class="market-proof-step"><span class="step-no">04</span><strong class="step-value">提醒≠完成</strong><div><h3>鬧鐘只會說時間到了，無法說明完成了沒。</h3><p>提醒、取藥、服用、確認、換藥反覆發生，卻缺少完整紀錄。</p></div></div>
+            </div>
+            <div class="market-takeaway">市場缺的不是另一個藥盒，而是讓家人快速看懂「現在到底發生什麼事」的即時狀況平台。</div>
+          </div>
+          <div class="market-photo">
+            <img src="../design/generated/lifestyle/01-elder-taking-medicine.png" alt="台灣長者在家服藥" />
+            <div class="market-photo-copy"><strong>真正的風險點不在診間，<br>在家裡。</strong><span>藥帶回家之後的每一次判斷，才是產品真正要解決的問題。</span></div>
+          </div>
+        </div>
+        <div class="source-line">來源：國發會人口推估；WHO Medication Without Harm</div>
+        <aside class="speaker-notes">[Sources]
+- https://www.ndc.gov.tw/Content_List.aspx?n=84223C65B6F94D72
+- https://www.who.int/news/item/16-09-2022-who-calls-for-urgent-action-by-countries-for-achieving-medication-without-harm
+
+不要把問題歸因成長者記性不好。產品機會來自高頻、跨角色、容易失去正確資訊的家庭工作。</aside>
+      </section>
+
+      <section class="slide" data-section="01 / 市場與需求 · 2/2" data-title="家庭端需求">
+        <div class="eyebrow">市場與需求</div>
+        <h2 class="demand-title">手環有數字、桌上有藥包，<br>但心裡的疑問還是在...</h2>
+        <div class="demand-layout">
+          <div class="demand-story">
+            <div class="demand-scene"><img src="../design/generated/lifestyle/02-elder-unsure-dose.png" alt="長者不確定是否已服藥" /><div><b>01 · 起因</b><strong>「我剛剛⋯⋯吃過了嗎？」<br>藥袋太多，記憶開始模糊。</strong></div></div>
+            <div class="demand-scene"><img src="../design/generated/lifestyle/06-medicine-supplement-clutter.png" alt="藥物與保健品繁多雜亂" /><div><b>02 · 混亂</b><strong>處方藥、外用藥、保健品混在一起，拿對拿錯只靠自己判斷。</strong></div></div>
+            <div class="demand-scene"><img src="../design/generated/lifestyle/03-caregiver-concern.png" alt="家屬看著手機擔心長者" /><div><b>03 · 結果</b><strong>家人只能一直追問，卻沒有人握有完整答案。</strong></div></div>
+          </div>
+          <div>
+            <div class="risk-list">
+              <div class="risk-row"><b>01</b><div><h3>看不懂</h3><p>感測數字一堆，沒有個人基線，看了反而更焦慮。</p></div></div>
+              <div class="risk-row"><b>02</b><div><h3>記不住</h3><p>鬧鐘只代表時間到了，無法證明拿對或已經服用。</p></div></div>
+              <div class="risk-row"><b>03</b><div><h3>兜不攏</h3><p>頭暈、睡不好與換藥紀錄分散，AI 也無法可靠判斷。</p></div></div>
+              <div class="risk-row"><b>04</b><div><h3>幫倒忙</h3><p>平時過度追問造成負擔，真正需要介入時卻沒有即時證據。</p></div></div>
+            </div>
+            <div class="risk-conclusion">核心需求只有一個：讓長者和家人，在任何時候都能清楚知道「現在該做什麼」。</div>
+          </div>
+        </div>
+        <div class="user-journey-watermark" aria-hidden="true">User Journey</div>
+        <div class="source-line">來源：食藥署銀髮族安全用藥資料</div>
+        <aside class="speaker-notes">[Sources]
+- https://www.fda.gov.tw/TC/PublishOtherEpaperContent.aspx?id=1576&amp;r=1662270833&amp;tid=5282
+
+TFDA 列出的風險包含忘記、重複、錯藥、錯時間或劑量、自行增減停藥、多院所重複與交互作用、過期與保存錯誤，以及因能力退化無法辨識包裝。</aside>
+      </section>
+
+      <section class="slide chapter-slide insight-chapter dark" data-section="單元 02 / 產品洞察與解法" data-title="關懷與用藥雙主軸章節頁">
+        <div class="chapter-content">
+          <div class="chapter-kicker">下一單元 · Chapter 02</div>
+          <h2 class="chapter-title chapter-title-long">讓「關心身體」和「按時吃藥」，不再需要靠運氣或追問。</h2>
+          <p class="chapter-question">把感測數據、用藥排程與關係人通知，整合在一起。</p>
+          <div class="chapter-keywords"><span>用戶旅程</span><span>對話語感</span><span>產品規格</span></div>
+        </div>
+        <div class="chapter-number">02</div>
+        <div class="chapter-next">INSIGHT &amp; SOLUTION</div>
+        <aside class="speaker-notes">轉場：產品不是健康聊天機器人，也不只是定時鬧鐘。接下來用同一條流程說明：如何同時接住健康偏離與用藥到點，並在不增加長者決策負擔的前提下，讓預先設定的關係人及時收到需要的摘要。</aside>
+      </section>
+
+      <section class="slide vibe-slide dark" data-section="02 / Product &amp; UX · 1/2" data-title="長者信任與對話 Vibe">
+        <div class="eyebrow">長者信任與對話 Vibe</div>
+        <h2>AI 的語氣，決定長者願不願意使用。</h2>
+        <div class="vibe-layout">
+          <section class="conversation-canvas" aria-label="主動式健康關懷對話範例">
+            <div class="conversation-context"><b>08:00｜IoT 主動事件</b><span>睡眠偏離個人基線＋早餐後用藥排程</span></div>
+            <div class="dialogue">
+              <div class="dialogue-row"><b>健康夥伴</b><div class="dialogue-bubble">早安，王先生。昨晚睡了 5.9 小時，比平常少 1.2 小時；現在 08:00，請先拿週一「早」藥格。今天精神還好嗎？</div></div>
+              <div class="dialogue-row user"><b>王先生</b><div class="dialogue-bubble">我今天頭有點暈。</div></div>
+              <div class="dialogue-row"><b>健康夥伴</b><div class="dialogue-bubble">請先坐下，不要突然站起來。我讀一下手環血壓：96/62，比你平常的門檻低一些。藥先放著，我們先處理頭暈。我已依照你的設定，同步通知女兒和家庭醫師；請先休息，5 分鐘後我再幫你量一次。</div></div>
+            </div>
+          </section>
+          <section>
+            <div class="vibe-principles">
+              <div class="vibe-principle"><b>01 溫暖</b><div><h3>用名字＋具體觀察開場</h3><p>說出睡眠、時間與藥格，不用空泛問候製造不確定。</p></div></div>
+              <div class="vibe-principle"><b>02 安心</b><div><h3>一次只做一件事</h3><p>頭暈時先坐下、再量測；藥先放著，不讓排程凌駕安全。</p></div></div>
+              <div class="vibe-principle"><b>03 可信</b><div><h3>說清楚資料來源，不裝懂</h3><p>交代手環、時間與個人門檻；不診斷、不自行調藥。</p></div></div>
+              <div class="vibe-principle"><b>04 尊重</b><div><h3>事前設定，事中不重複詢問</h3><p>關係人可含家人、醫師、居服員或朋友；長者可隨時修改或停用。</p></div></div>
+            </div>
+            <div class="vibe-note">健康關懷產品不應在不舒服時增加決策負擔。無回覆、資料過期、Tool 失敗或高風險症狀，立即切換固定安全流程。</div>
+          </section>
+        </div>
+        <aside class="speaker-notes">這裡示範兩個產品判斷。第一，AI 同時知道睡眠偏離與用藥排程，但長者回報頭暈後，優先順序立即改為坐下、讀取血壓、暫緩拿藥。第二，通知對象與門檻在平時設定；事件發生時系統直接執行並告知已通知誰，避免長者因不想麻煩別人而拒絕。通知名單可包含家人、家庭醫師、居服員或朋友，並可隨時修改或停用。正式版若使用熟悉家人的聲音，仍需聲音本人明確授權與防冒用機制。</aside>
+      </section>
+
+      <section class="slide" data-section="02 / Product &amp; UX · 2/2" data-title="用戶旅程與 PRD">
+        <div class="eyebrow">User Journey・User Story・PRD Snippet</div>
+        <h2 class="ux-title">Pipeline的設計需要「同時」接住「該吃藥」與「身體不對勁」。</h2>
+        <div class="user-story-feature">
+          <div class="label">核心 User Story<span>不是每次做決定，<br>而是事前設定一次。</span></div>
+          <blockquote>「我希望 AI 在我該吃藥、或身體偏離平常狀態時主動告訴我，一次只協助我做一件事，並自動通知我預先設定的關係人。每次藥單變更，都要對應到正確的藥格與時間。」</blockquote>
+        </div>
+        <div class="md-pipeline" aria-label="主動健康關懷與用藥提醒 Pipeline">
+          <div class="md-pipeline-main">
+            <div class="md-trigger-stack"><div class="md-node">[ 用藥排程到點 ]</div><div class="md-node">[ 身體偏離基線 ]</div></div>
+            <div class="md-arrow">→</div>
+            <div class="md-node">[ 驗證版本／來源／時間 ]</div>
+            <div class="md-arrow">→</div>
+            <div class="md-node action">[ 一句觀察＋一個安全行動 ]</div>
+            <div class="md-arrow">→</div>
+            <div class="md-node nowrap">[ 指定藥格／呼叫 IoT Tool ]</div>
+            <div class="md-arrow">→</div>
+            <div class="md-node notify nowrap">[ 自動通知關係人＋持續追蹤 ]</div>
+          </div>
+          <div class="md-pipeline-fallback">資料失敗／高風險／無回覆／用藥版本衝突 → 停止一般自動化，切換固定安全流程</div>
+        </div>
+        <div class="prd-core">
+          <div class="prd-core-head"><b>PRD 核心原則</b><p>設定一次，事件到點自動執行；所有 Tool、版本與通知都留下可追溯紀錄。</p></div>
+          <div class="prd-core-list">
+            <div class="prd-core-item"><b>01</b><span><strong>觸發雙引擎：</strong>用藥排程到點＋生理感測偏離。</span></div>
+            <div class="prd-core-item"><b>02</b><span><strong>藥格與版本綁定：</strong>提醒對應早／中／晚；藥單更新主動告知。</span></div>
+            <div class="prd-core-item"><b>03</b><span><strong>通知事前設定：</strong>對象、門檻與摘要範圍可修改，不重複詢問。</span></div>
+            <div class="prd-core-item"><b>04</b><span><strong>每回合一問一行動：</strong>Tool 回傳必須帶來源、時間與新鮮度。</span></div>
+            <div class="prd-core-item"><b>05</b><span><strong>固定安全流程：</strong>高風險、無回覆、資料失敗或用藥版本衝突時，停止一般自動化並升級處理。</span></div>
+          </div>
+        </div>
+        <aside class="speaker-notes">PRD 驗收重點：1. 用藥排程與生理偏離都能觸發同一個 Agent；2. 提醒必須綁定有效的用藥版本、日期與早中晚藥格；3. 同一回合只出現一個問題與一個建議動作；4. Tool 缺少來源、時間或新鮮度時不得推論；5. 關係人、觸發門檻與可見摘要在平時設定，事件發生時不再要求長者重新決定；6. 高風險、無回覆、Tool 失敗與版本衝突都有固定分支；7. 成功看長者是否理解並完成安全下一步，不以對話長度衡量。</aside>
+      </section>
+
+      <section class="slide chapter-slide product-chapter dark" data-section="單元 03 / 產品與功能" data-title="產品與功能章節頁">
+        <div class="chapter-content">
+          <div class="chapter-kicker">下一單元 · Chapter 03</div>
+          <h2 class="chapter-title chapter-title-long">一支 APP，串起感測、用藥與守護對象，讓長者與關係人同步掌握狀況。</h2>
+          <p class="chapter-question">核心 APP 可獨立運作，解決資訊斷裂；工作站是選配延伸，補足實體藥格與分裝記錄。</p>
+          <div class="chapter-keywords"><span>APP 主動關懷</span><span>延伸工作站（選配）</span><span>關係人即時同步</span></div>
+        </div>
+        <div class="chapter-number">03</div>
+        <div class="chapter-next">PRODUCT &amp; FEATURES</div>
+        <aside class="speaker-notes">轉場：這裡先釐清產品定位。核心層是 APP，負責串接感測、主動關懷、用藥提醒與關係人同步，即使沒有工作站也能完成主要流程。延伸層才是 DoseTogether 工作站，用雙鏡頭、秤重與實體藥格補強分裝與取藥紀錄，讓家庭可依需求選配。</aside>
+      </section>
+
+      <section class="slide app-core-slide" data-section="03 / 產品與功能 · 1/2" data-title="APP 核心與選配工作站">
+        <div class="eyebrow">產品定位｜APP FIRST</div>
+        <h2>感測器發現「不對勁」，工作站讓「擔心」變成「我已經處理好了」。</h2>
+        <div class="app-positioning">
+          <strong>本產品核心為 APP，<br>可獨立運作。</strong>
+          <p>長者與關係人透過 APP 完成健康監測、用藥提醒與自動通報；DoseTogether 工作站是選配配件，進一步補足居家用藥的實體記錄與分裝確認。</p>
+        </div>
+        <div class="app-vs-station">
+          <section class="app-layer">
+            <header><h3>APP 核心功能</h3><span>主角・無硬體也能運作</span></header>
+            <ul>
+              <li>串接手環與感測器，即時讀取心率、睡眠與血壓。</li>
+              <li>主動發送健康關懷對話與用藥提醒。</li>
+              <li>依事前設定，自動通知關係人。</li>
+              <li>不須工作站，也能獨立完成完整核心流程。</li>
+            </ul>
+          </section>
+          <section class="app-layer optional">
+            <header><h3>延伸工作站</h3><span>選配・補強實體紀錄</span></header>
+            <ul>
+              <li>雙鏡頭記錄藥袋與分裝過程。</li>
+              <li>凹槽秤重盤輔助核對盤面重量與劑量。</li>
+              <li>Pad 同步顯示藥格、排程與操作狀態。</li>
+              <li>補強取藥與分裝證據，但不等於證明已吞服。</li>
+            </ul>
+          </section>
+        </div>
+        <div class="module-groups">
+          <div class="module-group"><b>APP 串聯</b><span>心率・睡眠・室溫・手環血壓・語音＋字幕</span></div>
+          <div class="module-group optional"><b>工作站選配</b><span>雙鏡頭・秤重盤・早中晚藥格</span></div>
+          <div class="module-group extension"><b>延伸設計</b><span>7 天＋備用格・磁吸充電</span></div>
+        </div>
+        <div class="app-core-note">既有感測底座保留；本產品以 APP 為核心，工作站為建議延伸配件，可依家庭需求選擇是否添購。</div>
+        <aside class="speaker-notes">這頁的關鍵不是硬體規格，而是採用策略。家庭可以先從 APP 開始，低成本完成感測、提醒、對話與通知閉環；若需要更完整的實體藥格、分裝與取藥紀錄，再升級工作站。工作站的影像與重量只能補強操作證據，不能宣稱證明長者已吞服。</aside>
+      </section>
+
+      <section class="slide" data-section="03 / 產品與功能 · 2/2" data-title="三端共同完成">
+        <div class="eyebrow">產品功能</div>
+        <h2 class="function-title">感測、用藥、通知——同一個狀況，長者與關係人同步掌握。</h2>
+        <div class="function-layout">
+          <div class="device-composition">
+            <div class="device-shot"><span>APP 延伸畫面（Pad 版）｜搭配工作站使用</span><img src="../design/generated/pad-interface-v2.png" alt="APP 在 Pad 上搭配工作站使用的延伸介面" /><div class="pad-readable-summary"><b class="wide">APP 提醒：請拿起早藥格</b><small class="wide">若搭配工作站，自動記錄影像與重量</small><small class="wide">APP 主動推送至長者手機與關係人 APP</small></div></div>
+            <div class="device-shot"><span>長者手機</span><img src="../design/generated/senior-phone-interface-v2.png" alt="長者手機介面" /></div>
+            <div class="device-shot"><span>關係人手機</span><img src="../design/generated/caregiver-phone-interface-v2.png" alt="關係人手機介面" /></div>
+          </div>
+          <div>
+            <div class="function-list">
+              <div class="function-row"><b>01</b><div><h3>APP 核心｜個人基線與用藥版本</h3><p>保存睡眠、心率、環境摘要、藥袋原文與用藥排程。</p></div></div>
+              <div class="function-row"><b>02</b><div><h3>APP 核心｜事件判斷與主動對話</h3><p>感測偏離或排程到點時，AI 主動說明並引導安全下一步。</p></div></div>
+              <div class="function-row"><b>03</b><div><h3>APP 提醒＋工作站延伸（選配）</h3><p>APP 推送用藥通知；若搭配工作站，雙鏡頭與秤重補充分裝、取藥與劑量紀錄。</p></div></div>
+              <div class="function-row"><b>04</b><div><h3>APP 核心｜症狀觸發 IoT Tool</h3><p>頭暈等症狀觸發手環血壓讀取；資料過期或失敗即停止推論。</p></div></div>
+              <div class="function-row"><b>05</b><div><h3>APP 核心｜關係人自動同步</h3><p>依事前設定，將事件摘要發送給守護對象（家人／醫師），不需長者每次同意。</p></div></div>
+            </div>
+            <div class="safety-band">安全邊界｜重量不能證明已服用；AI 不自行調藥；跨院所交互作用保留給藥師判斷。工作站為選配延伸，不影響 APP 核心流程。</div>
+          </div>
+        </div>
+        <aside class="speaker-notes">右側每一項都直接標示產品層級：01、02、04、05 是 APP 核心；03 的用藥提醒仍由 APP 完成，只有影像、秤重與實體藥格屬於工作站選配。這讓家庭能先採用 APP，再依需求升級硬體，也保留工作站的商業延伸機會。</aside>
+      </section>
+
+      <section class="slide chapter-slide architecture-chapter dark" data-section="單元 04 / 架構與規劃" data-title="架構與規劃章節頁">
+        <div class="chapter-content">
+          <div class="chapter-kicker">下一單元 · Chapter 04</div>
+          <h2 class="chapter-title chapter-title-long">APP 與 IoT 怎麼串接，才能在關鍵時刻不延遲、不失誤？</h2>
+          <p class="chapter-question">AWS 處理即時數據，Langflow 控制 AI 行為——每一條事件與通報路徑都可追溯。</p>
+          <div class="chapter-keywords"><span>AWS 即時數據層</span><span>Langflow AI 決策層</span><span>安全與通報閘門</span></div>
+        </div>
+        <div class="chapter-number">04</div>
+        <div class="chapter-next">ARCHITECTURE &amp; PLAN</div>
+        <aside class="speaker-notes">轉場：架構必須對齊前面的產品決策。通報不再等待事件發生後詢問，而是由後端讀取可撤回的事前授權規則，符合條件便自動執行；規則不存在、失效或超出授權範圍時則不分享。以下同時區分目前 PoC 已驗證的單一關係人通知，與正式版多關係人條件路由。</aside>
+      </section>
+
+      <section class="slide" data-section="04 / 架構與規劃 · 1/3" data-title="AWS 系統架構">
+        <div class="eyebrow">Technical Architecture｜AWS 即時事件架構</div>
+        <div class="architecture-title-row">
+          <h2>IoT 事件先變成可信資料，再觸發 Agent 對話或即時 Tool。</h2>
+          <p><strong>正式版目標路徑</strong><br />IoT Core → Lambda → DynamoDB → Event＋Safety Gate → Langflow。<br /><small>Langflow PoC 以明確標示的 Mock 節點重現這條路徑；目前未連上真實 AWS 帳號。</small></p>
+        </div>
+        <div class="aws-stage">
+          <section class="edge-zone">
+            <div class="zone-label">Home Edge</div>
+            <div class="edge-device"><b>IoT 健康裝置</b><span>穿戴式手環、睡眠、心率、即時血壓與環境事件</span></div>
+            <div class="edge-device"><b>Go Edge Adapter</b><span>本機排程、資料新鮮度、事件佇列與離線安全提示</span></div>
+            <div class="edge-device"><b>家庭端 APP</b><span>AI Agent 主視窗、長者手機、關係人手機</span></div>
+            <div class="edge-rule">斷線時停止雲端推論；本機仍保留安全提示與待同步事件。</div>
+          </section>
+          <div class="cloud-entry-arrow"><span>→</span></div>
+          <section class="aws-cloud">
+            <header><strong>AWS Cloud｜即時事件主路徑</strong><span>資料、Memory、模型輸出、通報政策與稽核分開保存</span></header>
+            <div class="aws-primary-flow">
+              <div class="aws-node"><img src="../design/aws-icons/Arch_AWS-IoT-Core_64.png" alt="AWS IoT Core" /><b>AWS IoT Core</b><span>MQTT mTLS<br />Device Shadow</span></div>
+              <div class="aws-arrow">→</div>
+              <div class="aws-node"><img src="../design/aws-icons/Arch_AWS-Lambda_64.png" alt="AWS Lambda" /><b>Lambda Ingest</b><span>schema／freshness<br />identity／idempotency</span></div>
+              <div class="aws-arrow">→</div>
+              <div class="aws-node"><img src="../design/aws-icons/Arch_Amazon-DynamoDB_64.png" alt="Amazon DynamoDB" /><b>DynamoDB</b><span>健康／用藥 Memory<br />event／tool／policy／audit</span></div>
+              <div class="aws-arrow">→</div>
+              <div class="aws-node"><div class="node-icons"><img src="../design/aws-icons/Arch_Amazon-EventBridge_64.png" alt="Amazon EventBridge" /><img src="../design/aws-icons/Arch_AWS-Step-Functions_64.png" alt="AWS Step Functions" /></div><b>Event＋Safety Gate</b><span>事件路由、停止條件<br />依通報設定觸發</span></div>
+              <div class="aws-arrow">→</div>
+              <div class="aws-node langflow-node"><span class="lf-mark">LF</span><b>Langflow on ECS Fargate</b><span>載入 Context<br />Agent＋Tool orchestration</span></div>
+            </div>
+            <div class="aws-support-grid">
+              <div class="aws-support-card">
+                <b>Model &amp; Tool</b>
+                <div class="aws-icon-line"><div class="aws-mini-service"><img src="../design/aws-icons/Arch_Amazon-Bedrock_64.png" alt="Amazon Bedrock" /><span>Bedrock<br />tool-capable model</span></div><div class="aws-mini-service"><img src="../design/aws-icons/Arch_AWS-Lambda_64.png" alt="AWS Lambda Tool" /><span>Lambda<br />Tool Router</span></div></div>
+                <p>模型提出 tool_use；後端 allowlist、IAM 與 schema 驗證後才執行。</p>
+              </div>
+              <div class="aws-support-card agent">
+                <b>Realtime Delivery</b>
+                <div class="aws-icon-line"><div class="aws-mini-service"><img src="../design/aws-icons/Arch_Amazon-API-Gateway_64.png" alt="Amazon API Gateway" /><span>WebSocket<br />長者對話</span></div><div class="aws-mini-service"><img src="../design/aws-icons/Arch_Amazon-Simple-Notification-Service_64.png" alt="Amazon SNS" /><span>SNS<br />關係人通知</span></div></div>
+                <p>依有效的事前授權規則，同步通知家人、家庭醫師或居服員；事件當下不重複詢問。</p>
+              </div>
+              <div class="aws-support-card identity">
+                <b>Identity &amp; Encryption</b>
+                <div class="aws-icon-line"><div class="aws-mini-service"><img src="../design/aws-icons/Arch_Amazon-Cognito_64.png" alt="Amazon Cognito" /><span>Cognito<br />家庭身分</span></div><div class="aws-mini-service"><img src="../design/aws-icons/Arch_AWS-Key-Management-Service_64.png" alt="AWS KMS" /><span>KMS<br />資料加密</span></div></div>
+                <p>角色、patient 關係、裝置綁定、通報名單與授權範圍由服務端驗證。</p>
+              </div>
+              <div class="aws-support-card governance">
+                <b>Audit &amp; Observability</b>
+                <div class="aws-icon-line"><div class="aws-mini-service"><img src="../design/aws-icons/Arch_AWS-CloudTrail_64.png" alt="AWS CloudTrail" /><span>CloudTrail<br />操作稽核</span></div><div class="aws-mini-service"><img src="../design/aws-icons/Arch_Amazon-CloudWatch_64.png" alt="Amazon CloudWatch" /><span>CloudWatch<br />延遲與錯誤</span></div></div>
+                <p>CloudWatch 追蹤 IoT→對話延遲、Tool 失敗、通報送達與對象設定變更紀錄。</p>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="architecture-guardrails"><span>① Health Memory 與 chat history 分開</span><span>② 模型只能選 allowlisted Tool，後端負責執行</span><span>③ 依事前設定通報；高風險或資料過期即停止推論，切固定流程</span></div>
+        <div class="source-line">AWS IoT Core 官方文件仍列為現行 managed service（查核：2026-08-03）；正式版以 ECS Fargate 部署 Langflow；詳見 docs/AWS_ARCHITECTURE.md</div>
+        <aside class="speaker-notes">[Sources]
+- https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html
+- https://docs.aws.amazon.com/iot/latest/developerguide/iot-create-rule.html
+- https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+- https://docs.aws.amazon.com/AmazonECS/latest/developerguide/getting-started-fargate.html
+- https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-overview.html
+- https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html
+
+這張圖是正式版目標架構，不宣稱目前已部署 AWS。Device Shadow 可在裝置離線時保存 reported state，但健康事件仍須經 Lambda 驗證。Event＋Safety Gate 讀取 notification_policy：policy_id、有效期限、觸發門檻、最小摘要與 recipients[]；規則有效且事件命中才觸發 SNS，無需等待長者再次回應。規則缺失、失效、超出範圍或關係人無法聯繫時 fail closed，轉本機提示、備援對象或固定安全流程。目前 Go PoC 已驗證單一女兒＋單一門檻的可撤回 standing policy；多關係人的 contact_method 與 trigger_conditions 是正式版待實作項目。</aside>
+      </section>
+
+      <section class="slide" data-section="04 / 架構與規劃 · 2/3" data-title="Langflow AI 工作流">
+        <div class="eyebrow">Technical Workflow｜Langflow Deterministic PoC</div>
+        <h2>先證明資料與安全流程真的串得起來；本機 Demo 不等待模型推論。</h2>
+        <div class="tech-workflow-layout">
+          <section class="workflow-board">
+            <div class="workflow-board-head"><strong>Langflow PoC execution path</strong><span>13 nodes・12 edges・3 組 JSON 測試資料</span></div>
+            <div class="workflow-five">
+              <div class="workflow-step"><b>01 / AWS IOT MOCK</b><h3>事件＋長者語句</h3><p>切換頭暈、用藥到點、資料過期；同時輸入「我今天頭有點暈」。</p></div>
+              <div class="workflow-arrow">→</div>
+              <div class="workflow-step memory"><b>02 / LAMBDA MOCK</b><h3>正規化事件</h3><p>轉成 health-event.v1，補齊 patient、source、freshness 與 policy 欄位。</p></div>
+              <div class="workflow-arrow">→</div>
+              <div class="workflow-step agent"><b>03 / SAFETY GATE</b><h3>先擋再推論</h3><p>非 LLM 規則驗 patient、source、freshness；過期資料直接 BLOCK。</p></div>
+              <div class="workflow-arrow">→</div>
+              <div class="workflow-step tool"><b>04 / DETERMINISTIC TOOLS</b><h3>Memory、血壓與通報</h3><p>依 Gate 結果執行 Go 血壓 Tool、DynamoDB Mock 與 SNS Mock；不載入 qwen3。</p></div>
+              <div class="workflow-arrow">→</div>
+              <div class="workflow-step gate"><b>05 / OUTPUT＋TRACE</b><h3>回覆、通報與稽核</h3><p>輸出長者回覆；通報路徑回傳 MOCK_SENT，並保存 tool_use、結果與 policy_id。</p></div>
+            </div>
+            <div class="workflow-branches">
+              <div class="workflow-branch"><b>DEMO RESPONSE</b><p>Deterministic Demo Agent 組合 Gate 與 Tool 結果，輸出固定、可驗收的回覆。</p></div>
+              <div class="workflow-branch tool"><b>TOOL RESULT</b><p>必含 value、unit、measured_at、source、freshness、simulated。</p></div>
+              <div class="workflow-branch stop"><b>STOP PATH</b><p>高風險、Tool 失敗、資料衝突、政策失效或關係人無法聯繫時，切換固定安全與備援流程。</p></div>
+            </div>
+            <div class="workflow-trace"><strong>實測 console</strong><span>頭暈：200／193 ms</span><span>用藥：200／310 ms</span><span>過期資料：200／253 ms・Gate BLOCK</span><span>通知：SNS MOCK_SENT＋audit_id</span></div>
+          </section>
+          <aside class="workflow-side">
+            <section class="workflow-side-section">
+              <h3>Memory 分三層</h3>
+              <div class="memory-line"><b>01</b><span>Profile：慢性病摘要、過敏、個人門檻與偏好。</span></div>
+              <div class="memory-line"><b>02</b><span>Clinical context：有效藥單、近 7 日基線與近期事件。</span></div>
+              <div class="memory-line"><b>03</b><span>Session：最近 12 則對話、未完成問題與通報設定版本。</span></div>
+            </section>
+            <section class="workflow-side-section">
+              <h3>Tool contract</h3>
+              <p>模型只提出 function request；應用程式執行並回傳結構化結果。</p>
+              <div class="tool-contract">patient_id · device_id<br />systolic · diastolic · unit<br />measured_at · source<br />freshness_seconds · simulated<br />request_id</div>
+            </section>
+            <section class="workflow-side-section poc">
+              <h3>PoC 現況 vs 正式版</h3>
+              <p>已驗證：13 nodes／12 edges；三組 JSON 均在 0.4 秒內完成。Production LLM Agent 保留在畫布供架構說明，但與 Demo Output 斷開，因此不會載入模型。</p>
+            </section>
+          </aside>
+        </div>
+        <div class="source-line">Deliverable：langflow/HomeWellness-Companion-Agent.json；本機畫布：127.0.0.1:7860；完整設計：docs/AWS_ARCHITECTURE.md</div>
+        <aside class="speaker-notes">[Sources]
+- https://docs.langflow.org/components-agents
+- https://docs.langflow.org/memory
+- https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html
+
+本頁現在與可開啟的 Langflow 畫布一致。PoC 的 AWS IoT Core、Lambda、DynamoDB、SNS 都明確標為 Mock；只有本機 Go blood-pressure bridge 是實際 HTTP Tool。三個 JSON 測試案例皆已執行：頭暈回傳 96/62 並完成 SNS Mock、用藥讀出 rx-v3、過期資料由 Safety Gate 阻擋。為避免面試 Demo 受本機模型速度影響，執行路徑使用 deterministic Demo Agent；Production LLM Agent 仍保留在畫布，但不接入輸出、也不會執行。</aside>
+      </section>
+
+      <section class="slide langflow-proof-slide" data-section="04 / 架構與規劃 · 3/3" data-title="Langflow 畫布與 JSON 交付">
+        <div class="eyebrow">Runnable Deliverable｜Langflow Canvas＋JSON Export</div>
+        <h2>畫布、JSON 與測試資料，是同一份可匯入、可重播的工作流。</h2>
+        <div class="langflow-proof-layout">
+          <figure class="langflow-shot-frame">
+            <img src="assets/langflow-workflow.png" alt="HomeWellness Companion Langflow 完整工作流畫布" />
+            <figcaption>實際 Langflow 畫布：AWS IoT Mock → Lambda Mock → Safety Gate → Tools → Deterministic Demo Output；Production LLM Agent 保留但不執行。</figcaption>
+          </figure>
+          <aside class="json-proof">
+            <h3>HomeWellness-Companion-Agent.json</h3>
+            <p>匯入後可還原節點、連線、畫布位置與三組測試情境。</p>
+            <div class="json-tree">flow
+├─ id / name / endpoint_name
+└─ data
+   ├─ nodes [13]
+   │  ├─ AWS IoT Event Mock
+   │  ├─ Lambda Normalize Mock
+   │  ├─ Safety Gate
+   │  ├─ BP / Memory / SNS Tools
+   │  └─ Demo Agent + Output
+   ├─ edges [12]
+   ├─ viewport
+   └─ metadata
+      ├─ aws_mode: EXPLICIT_MOCK
+      ├─ model: No model executed
+      └─ test_scenarios [3]
+         ├─ dizziness_low_bp
+         ├─ medication_due
+         └─ stale_sensor_data</div>
+            <a class="json-download" href="../langflow/HomeWellness-Companion-Agent.json" download>下載可匯入 Langflow JSON →</a>
+          </aside>
+        </div>
+        <div class="source-line">本機驗證：13 nodes／12 edges／3 JSON scenarios；Flow API 皆回傳 HTTP 200</div>
+        <aside class="speaker-notes">這一頁直接展示工程交付，而不是再畫一次概念圖。左側是目前可開啟的 Langflow 畫布；右側是同一個 flow 的 JSON 結構。匯入檔案會還原 13 個節點、12 條邊、viewport 與 metadata。AWS 節點明確標示為 Mock，本機 Go 血壓 bridge 是實際 HTTP Tool；Production LLM Agent 僅保留為正式版架構參考。</aside>
+      </section>
+
+      <section class="slide chapter-slide demo-chapter dark" data-section="單元 05 / Vibe Coding Prototype" data-title="Vibe Coding Prototype 章節頁">
+        <div class="chapter-content">
+          <div class="chapter-kicker">下一單元 · Chapter 05</div>
+          <h2 class="chapter-title">Vibe Coding Prototype</h2>
+          <p class="chapter-question">一個可重播、可驗收的 Working PoC：直接演出主動健康對話、Memory 與血壓 Function Calling。</p>
+          <div class="chapter-keywords"><span>Runnable macOS App</span><span>Langflow JSON</span><span>3 Windows / WebSocket</span></div>
+        </div>
+        <div class="chapter-number">05</div>
+        <div class="chapter-next">DEMO &amp; CODE</div>
+        <aside class="speaker-notes">轉場：最後不再講概念，直接開啟已打包的 macOS App。三個獨立視窗會在 3–5 分鐘內完成題目指定的短對話；Langflow JSON 與本機 Git Repo 同時作為可檢查的工程交付。</aside>
+      </section>
+
+      <section class="slide demo-slide dark" data-section="05 / Demo & Code" data-title="互動原型展示">
+        <div class="demo-head">
+          <div><div class="eyebrow">Vibe Coding Prototype｜Live macOS App｜3–5 分鐘</div><h2>提醒吃藥、詢問睡眠；頭暈時觸發血壓 Tool。</h2><p>AI Agent、長者與家屬是三個獨立 Wails 視窗；本機 WebSocket 讓三端同時更新，Demo 不需要在單一視窗內切頁。</p></div>
+          <div class="live-pill"><span class="pulse"></span> Working PoC</div>
+        </div>
+        <div class="demo-proof-grid">
+          <div class="demo-app-visual">
+            <div class="live-shot"><img src="../design/generated/demo-live-agent.jpg" alt="AI Agent Wails 主視窗最新實機截圖" /><em>01 / Agent＋Memory＋Tool trace</em></div>
+            <div class="live-shot"><img src="../design/generated/demo-live-senior.jpg" alt="長者手機 Wails 視窗最新實機截圖" /><em>02 / 長者同意 Gate</em></div>
+            <div class="live-shot"><img src="../design/generated/demo-live-caregiver.jpg" alt="家屬手機 Wails 視窗最新實機截圖" /><em>03 / 家屬最小摘要</em></div>
+          </div>
+          <aside class="demo-proof-rail">
+            <div class="proof-card"><h3>Live flow</h3><div class="proof-line"><b>1</b><span>睡眠 5.9h＋08:00 用藥事件觸發主動關懷。</span></div><div class="proof-line"><b>2</b><span>長者回報頭暈；Agent 先要求坐下、避免突然站立。</span></div><div class="proof-line"><b>3</b><span>Tool 回傳 96/62、來源、時間、新鮮度與 simulated。</span></div><div class="proof-line"><b>4</b><span>依事前授權設定，自動通知指定關係人。</span></div></div>
+            <div class="proof-card"><h3>Run locally</h3><p>Go hub 綁定 loopback；WebSocket 同步三個視窗，HTTP endpoint 可供 Langflow Tool 呼叫。</p><div class="proof-code">open -n bin/dosetogether.app</div><div class="proof-code">go test ./...</div></div>
+            <div class="proof-card"><h3>Repo &amp; Workflow</h3><a class="asset-link" id="repoLink" href="../" target="_blank">Local Git Repo｜homewellness-companion</a><a class="asset-link" href="../langflow/HomeWellness-Companion-Agent.json" download>Langflow JSON｜可下載匯入</a><a class="asset-link" href="../docs/VIBE_CODING_DEMO.md" target="_blank">Demo Runbook｜逐步操作與備援</a></div>
+            <div class="verified-label">2026-08-03 本機實測：三視窗事件鏈完成；符合事前授權條件後，關係人自動收到最小摘要。</div>
+          </aside>
+        </div>
+        <aside class="speaker-notes">DEMO SCRIPT｜目標 3–5 分鐘
+0:00 `open -n bin/dosetogether.app`，指出 AI Agent、長者與家屬是三個獨立視窗，按「重置示範」。
+0:30 Agent 按「送出 IoT 主動關懷事件」；長者端同時收到昨晚睡眠與 08:00 用藥提醒。
+1:15 長者按「我今天頭有點暈」；先驗證 Agent 給安全指示，而不是直接猜診斷。
+2:00 Agent 呼叫 `read_current_blood_pressure`；展示結構化 input／output、96/62、來源、時間、新鮮度、request_id 與 simulated=true。
+2:45 關係人端依事前授權設定，自動收到最小摘要與 policy_id；長者不需要在不舒服時再次做選擇。
+3:30 回 Agent 視窗總結 Memory、Tool trace、Consent Gate 與可重播性。
+
+交付：本機 Git Repo、已打包 macOS App、Langflow JSON、Demo Runbook、AWS 架構、API／資料庫／開發規格與測試。PoC 的 IoT 數值與通知皆清楚標示為模擬；不宣稱已部署 AWS 或接上真實醫療裝置。</aside>
+      </section>
+
+      <section class="slide gif-replay-slide dark" data-section="05 / Demo Replay" data-title="雙情境 Demo GIF">
+        <div class="eyebrow">Demo Replay｜Two Working Scenarios</div>
+        <h2>兩個情境，完整重播三端同步。</h2>
+        <p class="gif-replay-lede">GIF 自動循環播放；面試時不必切換視窗，也能快速說明 Agent、長者與關係人如何一起更新。</p>
+        <div class="gif-replay-grid">
+          <figure class="gif-demo">
+            <img src="assets/demo-medication-reminder.gif" alt="定時提醒用藥 Demo 動畫" />
+            <figcaption><b>01／定時提醒用藥</b><span>排程到點 → 長者收到提醒 → 五分鐘追蹤 → 關係人同步。</span></figcaption>
+          </figure>
+          <figure class="gif-demo">
+            <img src="assets/demo-proactive-care.gif" alt="主動健康關懷 Demo 動畫" />
+            <figcaption><b>02／IoT 主動關懷</b><span>IoT 事件 → Memory → 血壓 Tool → 依事前設定通知關係人。</span></figcaption>
+          </figure>
+        </div>
+        <div class="gif-replay-callout">不是兩張靜態介面，而是兩條可以重播、可以驗收的產品流程。</div>
+        <aside class="speaker-notes">第一段 GIF 由新版 `/Users/akaihuangm1/Desktop/提醒用藥.mov` 轉製，完整保留 21.7 秒流程。第二段由 `/Users/akaihuangm1/Desktop/主動關懷.mov` 轉製，完整保留 20.8 秒流程。兩段均縮放為 680px 寬並降低幀率，以維持簡報載入速度。</aside>
+      </section>
+    </div>
+  </main>
+
+  <div id="chrome" aria-hidden="true"><div id="progress"></div><div class="nav-zone" id="prevZone"></div><div class="nav-zone" id="nextZone"></div><div id="counter">01 / 19</div></div>
+  <div id="notesPanel"></div>
+  <div id="help">← / →　切換投影片<br>Space　下一頁<br>F　全螢幕<br>N　講者備註<br>Home / End　首尾頁<br>?　顯示快捷鍵</div>
+
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const deck = document.getElementById('deck');
+      const progress = document.getElementById('progress');
+      const counter = document.getElementById('counter');
+      const notesPanel = document.getElementById('notesPanel');
+      const help = document.getElementById('help');
+      let current = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+
+      function fitDeck() {
+        const scale = Math.min(innerWidth / 1600, innerHeight / 900);
+        deck.style.setProperty('--deck-scale', scale.toFixed(4));
+      }
+      function renderNotes() {
+        const notes = slides[current].querySelector('.speaker-notes');
+        notesPanel.textContent = notes ? notes.textContent.trim() : '本頁沒有講者備註。';
+      }
+      function show(index, pushHash = true) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+        progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+        counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        document.title = `${slides[current].dataset.title}｜HomeWellness Companion`;
+        if (pushHash) history.replaceState(null, '', `#${current + 1}`);
+        if (notesPanel.classList.contains('visible')) renderNotes();
+      }
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+      document.getElementById('nextZone').addEventListener('click', () => show(current + 1));
+      document.getElementById('prevZone').addEventListener('click', () => show(current - 1));
+      addEventListener('resize', fitDeck);
+      addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1, false));
+      addEventListener('keydown', (event) => {
+        if (['BUTTON', 'INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); show(current + 1); }
+        else if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
+        else if (event.key === 'Home') show(0);
+        else if (event.key === 'End') show(slides.length - 1);
+        else if (event.key.toLowerCase() === 'f') toggleFullscreen();
+        else if (event.key.toLowerCase() === 'n') { renderNotes(); notesPanel.classList.toggle('visible'); }
+        else if (event.key === '?') help.classList.toggle('visible');
+        else if (event.key === 'Escape') { notesPanel.classList.remove('visible'); help.classList.remove('visible'); }
+      });
+      fitDeck();
+      show(current, false);
+
+      const scenarios = [
+        {
+          button: '執行第 1 步：主動關懷', stage: '等待 IoT／排程事件', memory: '近 7 日睡眠基線＋用藥版本 v3', tool: '尚未呼叫', notify: '等待同意', bp: '-- / --', meta: '尚未取得即時血壓',
+          messages: [{ role: 'agent', text: '早安，王先生。昨晚睡眠比近 7 日平均少 1.2 小時；現在 08:00，請拿週一「早」藥格。今天精神還好嗎？' }]
+        },
+        {
+          button: '執行第 2 步：回報頭暈', stage: '主動關懷與用藥提醒', memory: '睡眠偏離已寫入本次對話上下文', tool: '尚未呼叫', notify: '等待同意', bp: '-- / --', meta: '尚未取得即時血壓',
+          messages: [{ role: 'agent', text: '昨晚睡眠較少；現在 08:00，請拿週一「早」藥格。今天精神還好嗎？' }, { role: 'user', text: '精神還可以，但我今天頭有點暈。' }]
+        },
+        {
+          button: '執行第 3 步：讀取血壓 Tool', stage: '症狀安全判斷', memory: '近期健康＋用藥紀錄已載入', tool: '準備呼叫血壓工具', notify: '等待同意', bp: '-- / --', meta: 'Agent 先請長者坐下，不猜測頭暈原因',
+          messages: [{ role: 'user', text: '精神還可以，但我今天頭有點暈。' }, { role: 'agent', text: '收到。請先坐下，不要突然站起來。我幫你讀取現在的血壓。' }]
+        },
+        {
+          button: '執行第 4 步：詢問通知同意', stage: 'Tool 結果驗證', memory: '個人低血壓門檻 100/65', tool: 'read_current_blood_pressure ✓', notify: '等待同意', bp: '96 / 62', meta: 'mmHg・simulated=true・個人門檻 100/65',
+          messages: [{ role: 'agent', text: '收到。請先坐下，不要突然站起來。我幫你讀取現在的血壓。' }, { role: 'tool', text: 'read_current_blood_pressure → 96/62 mmHg, pulse 72, simulated=true' }, { role: 'agent', text: '這次的模擬量測是 96/62，比你的低血壓門檻低。請先坐著休息。要我通知女兒嗎？' }]
+        },
+        {
+          button: '執行第 5 步：通知家屬', stage: '等待明確同意', memory: '本次 Tool 結果已寫入事件紀錄', tool: '讀取完成', notify: '等待同意', bp: '96 / 62', meta: 'mmHg・simulated=true・量測來源已記錄',
+          messages: [{ role: 'tool', text: 'read_current_blood_pressure → 96/62 mmHg, pulse 72, simulated=true' }, { role: 'agent', text: '這次的模擬量測是 96/62，比你的低血壓門檻低。請先坐著休息。要我通知女兒嗎？' }, { role: 'user', text: '好，請通知她。' }]
+        },
+        {
+          button: 'Demo 已完成', stage: '後續追蹤已排程', memory: '對話、同意、工具結果可追溯', tool: '工具與結果已稽核', notify: '家屬已收到模擬通知', bp: '96 / 62', meta: '10 分鐘後重新量測・用藥狀態仍需本人確認',
+          messages: [{ role: 'user', text: '好，請通知她。' }, { role: 'tool', text: 'notify_caregiver(consent=true) → delivered(simulated)' }, { role: 'agent', text: '好的，我已用模擬通知告訴女兒。請繼續坐著休息，10 分鐘後我會再提醒量一次。' }]
+        }
+      ];
+      let demoStage = 0;
+      const $ = (id) => document.getElementById(id);
+      function renderDemo() {
+        const state = scenarios[demoStage];
+        $('advanceBtn').textContent = state.button;
+        $('advanceBtn').disabled = demoStage >= scenarios.length - 1;
+        $('stageLabel').textContent = state.stage;
+        $('memoryLabel').textContent = state.memory;
+        $('toolLabel').textContent = state.tool;
+        $('notifyLabel').textContent = state.notify;
+        $('bpValue').textContent = state.bp;
+        $('bpMeta').textContent = state.meta;
+        $('messages').innerHTML = state.messages.map((message) => `<div class="message ${message.role === 'user' ? 'user' : message.role === 'tool' ? 'tool' : ''}">${message.text}</div>`).join('');
+      }
+      if ($('advanceBtn') && $('resetBtn') && $('messages')) {
+        $('advanceBtn').addEventListener('click', () => { demoStage = Math.min(scenarios.length - 1, demoStage + 1); renderDemo(); });
+        $('resetBtn').addEventListener('click', () => { demoStage = 0; renderDemo(); });
+        renderDemo();
+      }
+    })();
+  </script>
+</body>
+</html>
