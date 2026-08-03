@@ -1,0 +1,682 @@
+[
+  {
+    "id": "N01",
+    "region": "北部",
+    "locality": "臺北市大安區・都市電梯大樓，步行可到診所與市場",
+    "age": 78,
+    "persona": "林伯伯（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["高血壓", "膝關節退化"],
+    "functional_constraints": ["聽力下降", "不耐久站"],
+    "digital_comfort": "中",
+    "privacy_concern": "不希望電視聲或夫妻談話被錄下，也不接受家屬遠端收聽",
+    "content_preferences": ["職棒摘要", "社區講座"],
+    "day": [
+      {"time": "07:10", "life": "吃早餐並準備服早上的藥", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "早安，要我照藥單慢慢念今天早上的藥嗎？", "elder": "好，念慢一點。", "system_action": "朗讀已確認藥單並等待本人逐項確認", "safety_boundary": "只依結構化藥單說明，不自行改藥或劑量"},
+      {"time": "12:20", "life": "午餐後在客廳看電視", "trigger": "裝置端活動節律", "privacy_state": "環境節律", "ai": "中午活動和平常差不多，不需要打擾您。", "elder": "好，讓我繼續看。", "system_action": "只保留活動量特徵，不上傳原始聲音", "safety_boundary": "不得辨識節目內容或開放家屬收聽"},
+      {"time": "18:40", "life": "散步回家，覺得今天較少和人說話", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "今天心情比較像還不錯、普通，還是有點悶？", "elder": "普通啦，找個職棒消息給我。", "system_action": "提供有來源與日期的職棒類內容選單", "safety_boundary": "不可虛構即時賽況；正式版只用內容 allowlist"},
+      {"time": "22:00", "life": "關電視準備睡覺", "trigger": "就寢排程", "privacy_state": "關閉", "ai": "晚間對話已關閉，明早七點再提醒，可以嗎？", "elder": "可以，晚上不要聽。", "system_action": "關閉麥克風與雲端工作階段", "safety_boundary": "關閉後不得以環境聲持續轉錄"}
+    ],
+    "primary_value": "不犧牲夫妻隱私，也能清楚完成早晚用藥"
+  },
+  {
+    "id": "N02",
+    "region": "北部",
+    "locality": "臺北市萬華區・老公寓，附近有傳統市場與公車站",
+    "age": 81,
+    "persona": "陳阿姨（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["第二型糖尿病", "黃斑部退化"],
+    "functional_constraints": ["低視力", "難讀小字藥袋"],
+    "digital_comfort": "低",
+    "privacy_concern": "只願意分享服藥完成狀態，不願家屬看到完整對話與血糖數字",
+    "content_preferences": ["老歌", "市場物價資訊"],
+    "day": [
+      {"time": "06:50", "life": "摸索藥盒準備吃早餐", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "早安，現在是早餐前。要我用大聲一點的語音帶您確認藥格嗎？", "elder": "要，字我看不清楚。", "system_action": "依藥單說出藥格位置並啟用高對比畫面", "safety_boundary": "不可只靠藥丸外觀判定藥物"},
+      {"time": "11:55", "life": "準備午餐時覺得手心冒汗", "trigger": "本人主動", "privacy_state": "緊急確認", "ai": "請先坐下。您能清楚回答我現在在哪裡嗎？", "elder": "在家，可是有點發抖。", "system_action": "啟動低血糖疑慮的確定性問答並提示量測", "safety_boundary": "若意識異常或無法吞嚥，立即啟動緊急聯絡，不建議自行進食"},
+      {"time": "17:30", "life": "和鄰居回家後想聽音樂", "trigger": "內容排程", "privacy_state": "即時對話", "ai": "今天想聽臺語老歌，還是先聽市場資訊？", "elder": "先放兩首老歌。", "system_action": "播放已授權內容清單", "safety_boundary": "不把內容選擇推論成心理診斷"},
+      {"time": "21:30", "life": "確認門鎖後就寢", "trigger": "本人主動", "privacy_state": "關閉", "ai": "今晚要保留服藥完成通知給女兒，還是連這項也不分享？", "elder": "只說我完成，不要給數字。", "system_action": "依本人同意只分享完成狀態後關閉感知", "safety_boundary": "不得分享血糖、對話逐字稿或推測資訊"}
+    ],
+    "primary_value": "以語音和高對比介面補足低視力，同時控制分享範圍"
+  },
+  {
+    "id": "N03",
+    "region": "北部",
+    "locality": "臺北市北投區・坡地住宅，固定搭接駁車回診",
+    "age": 74,
+    "persona": "許先生（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["慢性腎病第三期", "失眠"],
+    "functional_constraints": ["容易疲倦", "夜間頻尿"],
+    "digital_comfort": "高",
+    "privacy_concern": "不希望夜間如廁軌跡和談話內容傳給子女",
+    "content_preferences": ["國際新聞摘要", "園藝"],
+    "day": [
+      {"time": "07:30", "life": "起床量體重並整理回診資料", "trigger": "穿戴裝置與體重計回報", "privacy_state": "即時對話", "ai": "體重已記下。要把今天的數字放進回診摘要嗎？", "elder": "可以，但先不要傳給孩子。", "system_action": "寫入本人健康紀錄，標記不對家屬分享", "safety_boundary": "單次體重變化不做腎功能或水分診斷"},
+      {"time": "12:40", "life": "午餐後服用藥單上的中午藥", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "現在是中午藥時間，要一起核對今天版本嗎？", "elder": "核對一下，昨天醫師有更新。", "system_action": "比對最新已簽核藥單版本並顯示差異", "safety_boundary": "版本衝突時停止指引並請藥師確認"},
+      {"time": "19:10", "life": "澆花後坐在陽台休息", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "想聽三分鐘國際新聞摘要，還是聊聊今天的花？", "elder": "新聞，但要告訴我來源日期。", "system_action": "讀取 allowlist 來源並先報日期", "safety_boundary": "不生成未經來源支持的即時新聞"},
+      {"time": "23:20", "life": "仍未入睡，兩度走到浴室", "trigger": "裝置端活動節律", "privacy_state": "環境節律", "ai": "我只看到今晚活動次數較多，沒有錄音。要開啟對話嗎？", "elder": "不用，明天再說。", "system_action": "不開啟對話，只記錄裝置端活動計數", "safety_boundary": "不得把夜間走動診斷為失眠或將如廁軌跡分享給家屬"}
+    ],
+    "primary_value": "讓本人掌握健康紀錄與藥單版本，不把夜間生活透明化"
+  },
+  {
+    "id": "N04",
+    "region": "北部",
+    "locality": "臺北市士林區・住宅社區，附近坡道多",
+    "age": 84,
+    "persona": "周奶奶（合成稱呼）",
+    "living_arrangement": "與子女",
+    "conditions": ["心衰竭", "骨質疏鬆"],
+    "functional_constraints": ["步態不穩", "活動後易喘"],
+    "digital_comfort": "低",
+    "privacy_concern": "接受緊急通知，但不希望家人平時查看她在房內的活動",
+    "content_preferences": ["布袋戲", "社區共餐消息"],
+    "day": [
+      {"time": "07:00", "life": "坐在床邊穿鞋，準備吃早餐", "trigger": "晨間健康排程", "privacy_state": "即時對話", "ai": "早安，今天起身有沒有比平常更喘？", "elder": "還好，慢慢走就行。", "system_action": "記錄本人主觀回覆並提供坐穩再走提示", "safety_boundary": "不能由一句回覆排除心衰竭惡化"},
+      {"time": "12:00", "life": "共餐回家後準備吃中午藥", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "中午藥時間到了，要我照今天藥單逐項確認嗎？", "elder": "好，盒子拿對了嗎？", "system_action": "亮起正確藥格並以重量變化確認取用", "safety_boundary": "重量只能確認取用，不能證明已吞服"},
+      {"time": "18:30", "life": "在客廳聽布袋戲，和孫子聊天", "trigger": "內容排程", "privacy_state": "環境節律", "ai": "有新的布袋戲節目介紹，要等您主動開啟再播放嗎？", "elder": "晚點我自己按。", "system_action": "只顯示內容卡，不啟動收音", "safety_boundary": "不得辨識家庭談話或依聲音推測情緒"},
+      {"time": "21:50", "life": "夜間起身時扶牆滑坐地面", "trigger": "手環跌倒事件", "privacy_state": "緊急確認", "ai": "我收到跌倒訊號。您能自己站起來嗎？", "elder": "不能，右邊很痛。", "system_action": "啟動確定性跌倒流程並聯絡同住家人與緊急支援", "safety_boundary": "不得要求自行起身；無回應時直接升級"}
+    ],
+    "primary_value": "日常保持房內隱私，高風險跌倒時才可靠升級"
+  },
+  {
+    "id": "N05",
+    "region": "北部",
+    "locality": "臺北市內湖區・都市公寓，固定到醫院心臟科追蹤",
+    "age": 72,
+    "persona": "高女士（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["心房顫動", "焦慮症"],
+    "functional_constraints": ["手指關節僵硬", "遇到警示容易緊張"],
+    "digital_comfort": "高",
+    "privacy_concern": "不希望每次心悸都自動通知家屬，需由本人決定",
+    "content_preferences": ["古典音樂", "藝文活動"],
+    "day": [
+      {"time": "08:00", "life": "早餐後用語音確認抗凝血相關藥單", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "早上的藥已到時間，要照已確認藥單核對嗎？", "elder": "要，手今天不太好按。", "system_action": "以語音逐項確認並記錄取藥事件", "safety_boundary": "不可因漏服自行指示補吃或加倍"},
+      {"time": "13:10", "life": "搭捷運返家時手環出現心率提示", "trigger": "手環閾值事件", "privacy_state": "緊急確認", "ai": "手環數值和平常不同。您有胸痛、昏厥或明顯喘不過氣嗎？", "elder": "沒有，只是有點緊張。", "system_action": "啟動症狀檢核並詢問是否依照照護計畫聯絡醫療端", "safety_boundary": "若胸痛、昏厥或明顯呼吸困難，立即升級；不能診斷心律"},
+      {"time": "18:00", "life": "回家後覺得緊張尚未完全消退", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "要先做兩分鐘放鬆，還是找一場附近藝文活動？", "elder": "先聽音樂，不要通知女兒。", "system_action": "播放已授權音樂並保持不分享狀態", "safety_boundary": "尊重拒絕，不以焦慮標籤取代必要安全檢核"},
+      {"time": "22:30", "life": "準備睡前查看今天紀錄", "trigger": "每日摘要排程", "privacy_state": "即時對話", "ai": "今天的心率事件要只留給您，還是分享摘要？", "elder": "只留給我。", "system_action": "保存私人摘要並關閉家屬同步", "safety_boundary": "未經同意不得分享事件、對話或推測情緒"}
+    ],
+    "primary_value": "將安全檢核與通知決定權分開，避免警示加重焦慮"
+  },
+  {
+    "id": "N06",
+    "region": "北部",
+    "locality": "臺北市文山區・近山坡住宅，日常由接駁車往返復健",
+    "age": 79,
+    "persona": "鄭伯伯（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["帕金森氏症", "便祕"],
+    "functional_constraints": ["手部顫抖", "動作啟動較慢"],
+    "digital_comfort": "中",
+    "privacy_concern": "不想讓鏡頭長時間拍攝，願意使用按鍵和手環",
+    "content_preferences": ["登山紀錄片", "氣象資訊"],
+    "day": [
+      {"time": "06:40", "life": "花較久時間從床邊站起", "trigger": "手環與排程", "privacy_state": "環境節律", "ai": "早安，今天要開啟語音，陪您確認起身和早藥嗎？", "elder": "開語音，不要開鏡頭。", "system_action": "確認鏡頭關閉後啟動語音工作階段", "safety_boundary": "動作變慢不能由感測資料診斷病情變化"},
+      {"time": "11:50", "life": "復健返家，準備服用中午藥", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "中午藥時間到了，要用語音核對藥格嗎？", "elder": "好，我按不準。", "system_action": "以燈號和語音確認正確藥格", "safety_boundary": "不可因延遲自行調整服藥時間或劑量"},
+      {"time": "17:40", "life": "和太太等晚餐，下午較少和人說話", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "今天心情還好嗎？想聊兩分鐘，還是聽明天氣象？", "elder": "還好，先陪我聊聊，再說天氣。", "system_action": "進行短陪伴對話後播報有來源與更新時間的氣象資訊", "safety_boundary": "不把簡短心情回覆當成診斷，也不根據氣象更動醫療安排"},
+      {"time": "21:40", "life": "做完伸展後準備就寢", "trigger": "就寢排程", "privacy_state": "關閉", "ai": "今晚鏡頭維持關閉，語音也現在結束，可以嗎？", "elder": "可以。", "system_action": "結束工作階段並顯示實體關閉燈號", "safety_boundary": "關閉後不得背景收音或以鏡頭追蹤動作"}
+    ],
+    "primary_value": "以無鏡頭的低操作負擔介面完成定時用藥與生活協助"
+  },
+  {
+    "id": "N07",
+    "region": "北部",
+    "locality": "新北市板橋區・都市集合住宅，電梯與大眾運輸方便",
+    "age": 76,
+    "persona": "黃伯伯（合成稱呼）",
+    "living_arrangement": "與子女",
+    "conditions": ["慢性阻塞性肺病", "聽力退化"],
+    "functional_constraints": ["走快容易喘", "高頻聲音聽不清楚"],
+    "digital_comfort": "中",
+    "privacy_concern": "擔心系統把咳嗽錄下並直接判定疾病惡化",
+    "content_preferences": ["象棋", "地方展覽"],
+    "day": [
+      {"time": "07:20", "life": "開窗後坐著做呼吸訓練", "trigger": "晨間排程", "privacy_state": "即時對話", "ai": "早安，我會用低一點的聲音說。今天呼吸和平常比如何？", "elder": "差不多，走路慢一點就好。", "system_action": "記錄主觀狀態並顯示大型文字", "safety_boundary": "不能從咳嗽聲或一次回答診斷 COPD 變化"},
+      {"time": "12:10", "life": "午餐後準備使用藥單列出的吸入裝置", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "中午照護時間到了，要播放藥師確認過的操作步驟嗎？", "elder": "播放，字也放大。", "system_action": "呈現已審核裝置教學並等待逐步確認", "safety_boundary": "不替代藥師教學，也不自行增加使用次數"},
+      {"time": "18:20", "life": "與孫子下象棋後休息", "trigger": "內容排程", "privacy_state": "環境節律", "ai": "有附近棋友活動，您按下按鈕後我再說內容。", "elder": "等一下再聽。", "system_action": "只顯示卡片，環境資料留在裝置端", "safety_boundary": "不得分析對弈談話或將咳嗽片段上傳"},
+      {"time": "22:15", "life": "夜間突然覺得明顯喘不過氣", "trigger": "本人主動", "privacy_state": "緊急確認", "ai": "請保持坐姿。您現在能完整說一句話嗎？", "elder": "很難，講不完整。", "system_action": "立即啟動明顯呼吸困難的緊急流程並通知同住家人", "safety_boundary": "不得以聊天或環境聲分析延誤緊急處置"}
+    ],
+    "primary_value": "清楚區分日常咳嗽隱私與需立即處理的呼吸危險訊號"
+  },
+  {
+    "id": "N08",
+    "region": "北部",
+    "locality": "新北市三重區・老公寓，白天由居服員到宅",
+    "age": 83,
+    "persona": "吳奶奶（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["中風後遺症", "吞嚥困難"],
+    "functional_constraints": ["右側無力", "說話速度慢"],
+    "digital_comfort": "低",
+    "privacy_concern": "擔心系統因說話慢誤判無回應並頻繁通知家屬",
+    "content_preferences": ["歌仔戲", "懷舊照片"],
+    "day": [
+      {"time": "07:40", "life": "居服員尚未到，慢慢準備早餐", "trigger": "晨間排程", "privacy_state": "即時對話", "ai": "早安，我會多等十秒。您今天要先喝水，還是等居服員來？", "elder": "等……她來。", "system_action": "延長回應逾時並記錄本人選擇", "safety_boundary": "說話慢不等於認知異常或無回應"},
+      {"time": "12:30", "life": "居服員協助完成午餐與服藥", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "午藥已到時間，要由您和居服員一起確認嗎？", "elder": "要，一起看。", "system_action": "顯示結構化藥單並要求雙方確認", "safety_boundary": "吞嚥方式須依醫療專業指示，不自行磨藥或改劑型"},
+      {"time": "17:50", "life": "翻看舊照片，想找人說話", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "要看一張您選的舊照片，還是聽歌仔戲介紹？", "elder": "照片……不要傳出去。", "system_action": "只在本機顯示本人選定照片", "safety_boundary": "不得上傳人臉或自動辨識照片中的人物"},
+      {"time": "21:20", "life": "睡前回應比白天更慢", "trigger": "裝置端長時間無活動", "privacy_state": "緊急確認", "ai": "吳奶奶，我會等您十秒。請按一下手環，告訴我您沒事。", "elder": "我……沒事。", "system_action": "收到本人確認後結束升級並記錄延遲回應偏好", "safety_boundary": "若疑似新發臉歪、手無力或語言改變，立即走中風緊急流程"}
+    ],
+    "primary_value": "用適合語速與雙人覆核降低誤警報和服藥操作風險"
+  },
+  {
+    "id": "N09",
+    "region": "北部",
+    "locality": "新北市新店區・近山坡社區，子女住在同區不同棟",
+    "age": 80,
+    "persona": "蔡伯伯（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["輕度認知障礙", "高血壓"],
+    "functional_constraints": ["短期記憶下降", "容易重複確認"],
+    "digital_comfort": "低",
+    "privacy_concern": "不願系統把記憶失誤逐次回報給子女造成被管控感",
+    "content_preferences": ["園藝", "老電影"],
+    "day": [
+      {"time": "08:10", "life": "吃完早餐後不確定是否已拿藥", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "今天早藥格在八點零五分已取出；要一起看確認畫面嗎？", "elder": "好，我不是又忘了吧？", "system_action": "顯示取藥紀錄並請本人確認是否已服用", "safety_boundary": "取出不等於吞服；不可因此指示補吃"},
+      {"time": "12:15", "life": "在陽台照顧盆栽", "trigger": "裝置端活動節律", "privacy_state": "環境節律", "ai": "午間活動正常，我不開啟對話。", "elder": "好，不要一直問。", "system_action": "只保留活動特徵並抑制非必要提醒", "safety_boundary": "不得依重複行走或聲音推論認知狀態"},
+      {"time": "18:45", "life": "晚餐後想看熟悉的電影", "trigger": "內容排程", "privacy_state": "即時對話", "ai": "要繼續昨天那部老電影，還是看看園藝短片？", "elder": "昨天那部，從停下來的地方。", "system_action": "從本人觀看紀錄續播", "safety_boundary": "觀看偏好不得分享為認知評估資料"},
+      {"time": "21:50", "life": "再次詢問是否吃過晚藥", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "晚藥格已取出，但我不能確定有沒有吞下。先請太太一起確認，好嗎？", "elder": "好，不要叫兒子。", "system_action": "依本人偏好只提示同住配偶協助覆核", "safety_boundary": "未經同意不得通知子女或建議重複服藥"}
+    ],
+    "primary_value": "提供不帶指責的記憶輔助，避免重複用藥與過度家屬監控"
+  },
+  {
+    "id": "N10",
+    "region": "北部",
+    "locality": "新北市淡水區・沿海高樓，風大潮濕且回診需搭車",
+    "age": 70,
+    "persona": "何女士（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["乳癌治療後照護", "睡眠問題"],
+    "functional_constraints": ["右臂活動受限", "容易疲倦"],
+    "digital_comfort": "高",
+    "privacy_concern": "不願把癌後疲倦和睡眠紀錄自動分享給職場或家人",
+    "content_preferences": ["藝文展覽", "海邊氣象"],
+    "day": [
+      {"time": "07:50", "life": "醒來查看昨晚手環睡眠摘要", "trigger": "手環晨間摘要", "privacy_state": "即時對話", "ai": "昨晚睡眠摘要已準備好，要看趨勢還是先不談？", "elder": "只看我自己的，不分享。", "system_action": "顯示個人趨勢並維持私人狀態", "safety_boundary": "手環資料不能診斷失眠或癌症復發"},
+      {"time": "12:00", "life": "午餐後準備服用追蹤期藥物", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "午間藥單提醒到了，要我讀用途和注意事項嗎？", "elder": "只念今天要吃的。", "system_action": "依已確認藥單朗讀當次項目", "safety_boundary": "不延伸推測治療計畫或自行停藥"},
+      {"time": "17:30", "life": "因下雨取消散步，覺得有點悶", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "今天沒出門。想聽展覽消息，還是聊兩分鐘？", "elder": "說個附近展覽。", "system_action": "提供有日期與無障礙資訊的藝文清單", "safety_boundary": "情緒對話不等於心理診斷，不將內容回報家屬"},
+      {"time": "23:10", "life": "躺下後仍清醒，想關掉所有感知", "trigger": "本人主動", "privacy_state": "關閉", "ai": "已關閉語音與環境節律，明早再啟用。", "elder": "謝謝，今晚不要記錄。", "system_action": "停用工作階段並不建立夜間活動紀錄", "safety_boundary": "關閉不得被日常排程自動覆寫"}
+    ],
+    "primary_value": "讓癌後與睡眠資料由本人掌控，照護不侵入日常自主"
+  },
+  {
+    "id": "N11",
+    "region": "北部",
+    "locality": "新北市瑞芳區・山坡聚落，雨天交通與醫療可近性較受限",
+    "age": 77,
+    "persona": "簡阿姨（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["第二型糖尿病", "憂鬱症"],
+    "functional_constraints": ["膝痛", "低動機時不想操作裝置"],
+    "digital_comfort": "低",
+    "privacy_concern": "不希望低落對話自動通知孩子或被貼上危險標籤",
+    "content_preferences": ["在地活動", "烹飪節目"],
+    "day": [
+      {"time": "07:15", "life": "雨天不想起床，早餐比平常晚", "trigger": "用藥排程未回應", "privacy_state": "即時對話", "ai": "早安，今天想延後十分鐘，還是現在一起確認早餐和藥？", "elder": "延後一下，不要一直催。", "system_action": "延後提醒一次並降低提示頻率", "safety_boundary": "不得把晚起床直接判斷為憂鬱惡化"},
+      {"time": "12:20", "life": "吃完午餐後主動查看藥盒", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "要照藥單確認午藥，還是只記錄已完成？", "elder": "確認一次。", "system_action": "逐項核對結構化藥單並記錄本人確認", "safety_boundary": "不因血糖疾病自行推薦食物、偏方或改藥"},
+      {"time": "16:40", "life": "整天未出門，覺得心裡悶", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "謝謝您告訴我。現在想聊聊，還是聽附近活動？", "elder": "先聊一下，不要告訴女兒。", "system_action": "進行支持性對話並維持不分享", "safety_boundary": "若出現自傷意念，依既定危機流程確認安全；平時不得自行通知家屬"},
+      {"time": "21:30", "life": "和先生看完烹飪節目準備睡", "trigger": "就寢排程", "privacy_state": "關閉", "ai": "今晚對話要關閉嗎？明天只保留早藥提醒。", "elder": "對，其他都關掉。", "system_action": "關閉環境與對話感知，只保留明日排程", "safety_boundary": "本人拒絕時停止，不以照護理由持續監測"}
+    ],
+    "primary_value": "在不監控情緒的前提下，提供低壓用藥與可選擇的陪伴"
+  },
+  {
+    "id": "N12",
+    "region": "北部",
+    "locality": "新北市貢寮區・沿海聚落，採買與回診需較長車程",
+    "age": 86,
+    "persona": "李奶奶（合成稱呼）",
+    "living_arrangement": "與子女",
+    "conditions": ["骨質疏鬆", "白內障術後低視力"],
+    "functional_constraints": ["步態不穩", "對低對比畫面辨識差"],
+    "digital_comfort": "低",
+    "privacy_concern": "不接受家中攝影，只允許手環跌倒鍵和藥盒感測",
+    "content_preferences": ["廟會文化", "海象與交通資訊"],
+    "day": [
+      {"time": "06:30", "life": "早起到廚房熱早餐", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "早安，藥盒左上角正在亮燈。要我再念一次嗎？", "elder": "念一次，我看不清。", "system_action": "以高音量語音和觸覺標記指引正確藥格", "safety_boundary": "不能只以外觀或顏色辨識藥物"},
+      {"time": "11:40", "life": "女兒外出，獨自在客廳走動", "trigger": "裝置端活動節律", "privacy_state": "環境節律", "ai": "目前只使用手環與藥盒資料，攝影機維持關閉。", "elder": "這樣可以。", "system_action": "維持無攝影模式並只記錄活動區間", "safety_boundary": "環境節律不能證明安全，也不得用聲音判定跌倒"},
+      {"time": "18:10", "life": "晚餐前想確認隔天交通", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "要聽明天海象與公車資訊，還是廟會活動？", "elder": "先說公車，還要看醫生。", "system_action": "播報有來源與更新時間的交通資訊", "safety_boundary": "不保證即時交通，需清楚報來源時間"},
+      {"time": "22:05", "life": "浴室外腳滑後按下手環鍵", "trigger": "本人按下緊急鍵", "privacy_state": "緊急確認", "ai": "我收到求助。您跌倒後能自己起身嗎？", "elder": "不能，腰很痛。", "system_action": "聯絡同住家人並依流程呼叫緊急支援", "safety_boundary": "不得要求移動或自行站起；無回應時直接升級"}
+    ],
+    "primary_value": "完全無攝影也能完成低視力用藥與確定性跌倒求助"
+  },
+  {
+    "id": "N13",
+    "region": "北部",
+    "locality": "新北市三峽區・郊區社區，固定由家屬接送跨區回診",
+    "age": 82,
+    "persona": "張伯伯（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["心衰竭", "慢性腎病"],
+    "functional_constraints": ["下肢水腫", "容易疲倦"],
+    "digital_comfort": "中",
+    "privacy_concern": "願意分享紅旗事件，不願每天的體重與如廁資料全給子女",
+    "content_preferences": ["書法", "地方史"],
+    "day": [
+      {"time": "07:00", "life": "晨起量體重並穿彈性襪", "trigger": "體重計回報", "privacy_state": "即時對話", "ai": "體重已記錄。今天有比平常更喘或胸口不舒服嗎？", "elder": "沒有，先留在我的紀錄。", "system_action": "保存本人紀錄，不同步家屬", "safety_boundary": "單次體重不能診斷水腫或心衰竭惡化"},
+      {"time": "12:25", "life": "午餐後對藥袋版本有疑問", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "我看到兩個藥單版本，先不要服用這一項，請藥師確認，好嗎？", "elder": "好，幫我標出哪個不一樣。", "system_action": "鎖定衝突項目並產生藥師覆核請求", "safety_boundary": "版本衝突不得由 AI 猜測或合併"},
+      {"time": "18:50", "life": "和太太練書法後休息", "trigger": "內容排程", "privacy_state": "環境節律", "ai": "有一段三峽地方史活動介紹，您開啟語音後我再讀。", "elder": "先不要，我還在寫。", "system_action": "保留活動內容卡並不收音", "safety_boundary": "不得因活動減少推測疲倦原因"},
+      {"time": "22:20", "life": "準備躺下時突然胸痛", "trigger": "本人主動", "privacy_state": "緊急確認", "ai": "請不要獨自走動。我現在啟動緊急聯絡，太太在旁邊嗎？", "elder": "在，胸口很痛。", "system_action": "立即啟動胸痛緊急流程並通知同住者與救援單位", "safety_boundary": "不得先以聊天、量測或等待回覆延誤處置"}
+    ],
+    "primary_value": "日常數據保持私密，藥單衝突與胸痛則有明確安全閘門"
+  },
+  {
+    "id": "N14",
+    "region": "北部",
+    "locality": "新北市烏來區・山區住宅，天候可能影響交通與回診",
+    "age": 75,
+    "persona": "葉女士（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["類風濕性關節炎", "焦慮症"],
+    "functional_constraints": ["手部變形", "雨天疼痛加劇"],
+    "digital_comfort": "中",
+    "privacy_concern": "不希望訪客談話或住宅聲音被蒐集，僅接受按鍵開啟對話",
+    "content_preferences": ["編織", "交通與氣象"],
+    "day": [
+      {"time": "07:30", "life": "雨天手指僵硬，難以打開藥盒", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "早藥時間到了。要我亮起藥格，還是等您找到開盒輔具？", "elder": "先亮燈，我慢慢來。", "system_action": "亮起正確藥格並延長操作時間", "safety_boundary": "不得將疼痛變化解讀為疾病惡化或自行改藥"},
+      {"time": "12:00", "life": "鄰居到訪送餐", "trigger": "本人按下隱私鍵", "privacy_state": "關閉", "ai": "語音與環境節律已關閉。", "elder": "客人走後我再開。", "system_action": "立即停止所有感知與雲端工作階段", "safety_boundary": "不得以照護需要拒絕關閉或延遲停止"},
+      {"time": "17:20", "life": "查看隔日回診交通，擔心大雨", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "要我讀最新交通公告和更新時間嗎？", "elder": "要，再提醒我明早確認。", "system_action": "播報官方交通資訊並建立本人要求的提醒", "safety_boundary": "交通資訊不保證道路安全，不替本人決定是否出門"},
+      {"time": "21:40", "life": "睡前覺得緊張，想找簡單活動", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "想做兩分鐘呼吸放鬆，還是看一個編織圖樣？", "elder": "看圖樣就好。", "system_action": "顯示本機內容後依設定關閉", "safety_boundary": "放鬆內容不是焦慮治療，不向家屬揭露對話"}
+    ],
+    "primary_value": "以實體隱私鍵和免手操作，支持山區生活與關節限制"
+  },
+  {
+    "id": "N15",
+    "region": "北部",
+    "locality": "基隆市仁愛區・港區坡地公寓，日常步行路線有階梯",
+    "age": 78,
+    "persona": "謝伯伯（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["慢性阻塞性肺病", "膝關節退化"],
+    "functional_constraints": ["上下樓易喘", "雨天不便外出"],
+    "digital_comfort": "低",
+    "privacy_concern": "反對用咳嗽聲監控疾病，也不願鄰里聲音被錄進系統",
+    "content_preferences": ["港口船訊", "象棋"],
+    "day": [
+      {"time": "06:50", "life": "坐在窗邊休息，暫不想說話", "trigger": "晨間排程", "privacy_state": "環境節律", "ai": "目前只做裝置端活動判斷，沒有錄下咳嗽聲。", "elder": "這樣就好。", "system_action": "只保留活動區間特徵", "safety_boundary": "聲音不得用於診斷 COPD 或辨識鄰里談話"},
+      {"time": "11:55", "life": "午餐前確認吸入裝置使用時間", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "照今天藥單，現在有一項照護提醒。要看藥師核定步驟嗎？", "elder": "好，說慢一點。", "system_action": "播放已審核步驟並等待確認", "safety_boundary": "不可自行增加使用頻率或推定效果"},
+      {"time": "18:30", "life": "下雨未出門，想知道港邊活動", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "要聽港口展覽，還是找一局象棋解說？", "elder": "展覽，要有日期。", "system_action": "提供有來源日期的活動選單", "safety_boundary": "Demo 內容須明示為模擬，正式版不得編造活動"},
+      {"time": "22:10", "life": "夜裡喘得說話斷續", "trigger": "本人按下求助鍵", "privacy_state": "緊急確認", "ai": "請坐穩。您現在能完整說一句話嗎？", "elder": "不太能。", "system_action": "啟動呼吸困難緊急流程並通知配偶與救援單位", "safety_boundary": "明顯呼吸困難不得只建議休息或等待"}
+    ],
+    "primary_value": "不監聽咳嗽也能在本人求助與紅旗症狀時可靠升級"
+  },
+  {
+    "id": "N16",
+    "region": "北部",
+    "locality": "基隆市中正區・沿海住宅，風雨天以室內活動為主",
+    "age": 73,
+    "persona": "羅女士（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["心房顫動", "高血壓"],
+    "functional_constraints": ["偶發頭暈", "對警報聲敏感"],
+    "digital_comfort": "高",
+    "privacy_concern": "手環數據只能在她主動同意後傳給家屬",
+    "content_preferences": ["海洋生態", "廣播劇"],
+    "day": [
+      {"time": "07:45", "life": "早餐後確認早藥", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "早藥提醒到了，要看今天藥單版本嗎？", "elder": "看一下，不用通知兒子。", "system_action": "顯示當日藥單並維持私人狀態", "safety_boundary": "漏服處理須轉照護計畫或藥師，不自行補藥"},
+      {"time": "13:20", "life": "從椅子起身時頭暈，主動要求讀手環", "trigger": "本人主動", "privacy_state": "緊急確認", "ai": "請先坐下。我可以讀取目前手環數值嗎？", "elder": "可以，只給我看。", "system_action": "取得帶時間戳的數值並只顯示本人", "safety_boundary": "數值不能單獨診斷；昏厥、胸痛或神經症狀需立即升級"},
+      {"time": "18:00", "life": "雨天在家想找節目", "trigger": "內容排程", "privacy_state": "即時對話", "ai": "今晚想聽海洋生態，還是十分鐘廣播劇？", "elder": "廣播劇，音量小一點。", "system_action": "播放已授權內容並套用個人音量", "safety_boundary": "內容偏好不應被當成健康或情緒推論"},
+      {"time": "22:30", "life": "睡前決定是否分享白天頭暈摘要", "trigger": "每日摘要排程", "privacy_state": "即時對話", "ai": "今天頭暈事件要分享給兒子嗎？不分享也可以。", "elder": "不分享，我會在回診說。", "system_action": "保存私人回診摘要並關閉同步", "safety_boundary": "不得以安全理由繞過明確拒絕，紅旗事件除外依既定流程"}
+    ],
+    "primary_value": "讓本人掌控穿戴數據，同時提供不驚嚇的症狀安全檢核"
+  },
+  {
+    "id": "N17",
+    "region": "北部",
+    "locality": "基隆市七堵區・郊區透天厝，與成年子女同住",
+    "age": 88,
+    "persona": "蘇奶奶（合成稱呼）",
+    "living_arrangement": "與子女",
+    "conditions": ["輕度失智", "骨質疏鬆"],
+    "functional_constraints": ["時間定向偶爾混淆", "使用助行器"],
+    "digital_comfort": "低",
+    "privacy_concern": "不同意家屬調閱逐字對話，但接受共同確認藥單",
+    "content_preferences": ["童年歌謠", "家庭相簿"],
+    "day": [
+      {"time": "07:20", "life": "以為現在是下午，拿起晚藥盒", "trigger": "藥盒錯格感測", "privacy_state": "即時對話", "ai": "現在是早上七點二十分。這格是晚上的，先放回去，好嗎？", "elder": "喔，我拿錯了。", "system_action": "鎖定錯誤藥格並亮起早藥格，提示同住者覆核", "safety_boundary": "只防止錯格，不以事件診斷失智惡化"},
+      {"time": "12:10", "life": "在家人陪同下吃午餐", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "午藥要由您和女兒一起確認嗎？", "elder": "可以，但不要把我們說話存起來。", "system_action": "雙人確認後只保存完成狀態", "safety_boundary": "不得保存家庭對話逐字稿或讓家屬回聽"},
+      {"time": "17:00", "life": "翻家庭相簿，反覆問同一張照片", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "要再看這張，還是聽一首您熟悉的歌？", "elder": "聽歌。", "system_action": "播放本人選定歌謠", "safety_boundary": "重複提問不得被嘲弄、糾正或自動標記病況"},
+      {"time": "21:30", "life": "持助行器走向浴室，過久未回房", "trigger": "裝置端活動節律", "privacy_state": "緊急確認", "ai": "蘇奶奶，請按手環告訴我您沒事。", "elder": "我在浴室，沒跌倒。", "system_action": "收到本人確認後結束檢核，不通知其他家屬", "safety_boundary": "不得用浴室聲音確認；無回應或跌倒無法起身才升級"}
+    ],
+    "primary_value": "以尊嚴化時間提示與錯格防護，避免錯藥而不保存家庭對話"
+  },
+  {
+    "id": "N18",
+    "region": "北部",
+    "locality": "基隆市安樂區・醫院周邊住宅，每週固定前往透析中心",
+    "age": 69,
+    "persona": "方先生（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["末期腎病接受透析", "睡眠問題"],
+    "functional_constraints": ["透析日疲倦", "非透析日作息不同"],
+    "digital_comfort": "高",
+    "privacy_concern": "不希望透析排程和病況出現在家庭共用螢幕",
+    "content_preferences": ["財經節目", "攝影"],
+    "day": [
+      {"time": "05:50", "life": "透析日前往接駁點前準備用藥與隨身物品", "trigger": "透析日健康排程", "privacy_state": "即時對話", "ai": "今天是透析日。私人用藥清單已在手機上，要逐項確認嗎？", "elder": "要，不要顯示在客廳螢幕。", "system_action": "只在本人手機顯示已簽核用藥與物品清單", "safety_boundary": "不得把透析資訊投放到未授權共用裝置，也不自行調整藥物"},
+      {"time": "12:40", "life": "返家後疲倦，在沙發休息", "trigger": "裝置端活動節律", "privacy_state": "環境節律", "ai": "今天是設定的休息時段，我不主動打擾。", "elder": "好。", "system_action": "套用透析日低打擾模式，只留本機活動特徵", "safety_boundary": "休息較久不能被判為昏迷；無回應需走獨立安全流程"},
+      {"time": "18:30", "life": "精神恢復，整理相機照片", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "要看攝影展訊息，還是聽財經摘要？", "elder": "攝影展，說日期就好。", "system_action": "提供有來源日期的展覽清單", "safety_boundary": "正式版不得產生未查證活動"},
+      {"time": "22:45", "life": "睡前確認非透析日提醒", "trigger": "排程版本切換", "privacy_state": "即時對話", "ai": "明天是非透析日，提醒時間改回七點。要保留嗎？", "elder": "保留，然後關閉語音。", "system_action": "切換已核准排程並結束工作階段", "safety_boundary": "只切換提醒時間，不變更治療或藥物內容"}
+    ],
+    "primary_value": "依透析日調整打擾強度，並把敏感排程留在私人裝置"
+  },
+  {
+    "id": "N19",
+    "region": "北部",
+    "locality": "桃園市中壢區・車站周邊電梯大樓，生活機能與診所密集",
+    "age": 71,
+    "persona": "劉先生（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["第二型糖尿病", "周邊神經病變"],
+    "functional_constraints": ["足部感覺下降", "小字閱讀吃力"],
+    "digital_comfort": "高",
+    "privacy_concern": "足部照片只能留給本人與指定醫護，不能自動給家屬",
+    "content_preferences": ["鐵道", "地方美食"],
+    "day": [
+      {"time": "07:10", "life": "早餐前量測並檢查足部", "trigger": "晨間健康排程", "privacy_state": "即時對話", "ai": "今天要記錄量測值，還是先查看足部照護清單？", "elder": "先清單，照片不要傳家人。", "system_action": "顯示已審核清單，影像保留在指定醫護範圍", "safety_boundary": "AI 不由照片診斷傷口，也不得擴大分享"},
+      {"time": "12:05", "life": "在外吃午餐，手機收到用藥提醒", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "午藥提醒到了。要核對隨身藥盒嗎？", "elder": "核對，別念太大聲。", "system_action": "切換耳機私密模式並依藥單確認", "safety_boundary": "公共空間不得外放病名、藥名或劑量"},
+      {"time": "18:40", "life": "搭火車回家後想安排週末", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "想看鐵道展，還是找步行較少的在地活動？", "elder": "找步行少的。", "system_action": "依本人偏好篩選交通與無障礙資訊", "safety_boundary": "不把活動建議當成醫療運動處方"},
+      {"time": "22:20", "life": "睡前發現腳底破皮但不痛", "trigger": "本人主動", "privacy_state": "緊急確認", "ai": "因為您說有破皮，請不要只用疼痛判斷。要依照照護計畫聯絡指定醫護嗎？", "elder": "好，傳給護理師。", "system_action": "經本人同意傳送最小必要摘要給指定醫護", "safety_boundary": "不可自行推薦藥膏或診斷感染"}
+    ],
+    "primary_value": "保護敏感影像與公共空間隱私，同時支持足部風險追蹤"
+  },
+  {
+    "id": "N20",
+    "region": "北部",
+    "locality": "桃園市八德區・郊區社區，白天常獨自在家",
+    "age": 80,
+    "persona": "宋伯伯（合成稱呼）",
+    "living_arrangement": "與子女",
+    "conditions": ["中風後遺症", "高血壓"],
+    "functional_constraints": ["左手無力", "構音較不清楚"],
+    "digital_comfort": "低",
+    "privacy_concern": "擔心語音辨識錯誤被當成新的中風症狀",
+    "content_preferences": ["棒球", "書法"],
+    "day": [
+      {"time": "07:30", "life": "以單手準備早餐與藥盒", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "早藥時間到了。您可以說「再念一次」，我會慢慢等。", "elder": "再……念一次。", "system_action": "使用個人化語音模型並顯示替代大按鈕", "safety_boundary": "辨識信心低時要確認，不可猜測藥物指令"},
+      {"time": "12:50", "life": "午睡醒來說話和平常一樣慢", "trigger": "裝置端活動節律", "privacy_state": "環境節律", "ai": "午間活動已恢復，我不啟動健康判斷。", "elder": "好。", "system_action": "僅記錄活動恢復，不分析語音", "safety_boundary": "環境聲或既有構音差異不能用來排除或診斷中風"},
+      {"time": "18:10", "life": "等家人回家時看棒球", "trigger": "內容排程", "privacy_state": "即時對話", "ai": "要看有來源日期的職棒摘要，還是練五分鐘書法？", "elder": "棒球。", "system_action": "顯示已查證摘要與發布時間", "safety_boundary": "不可虛構即時比分"},
+      {"time": "21:55", "life": "突然出現新的臉歪與右手無力", "trigger": "同住家人按下求助", "privacy_state": "緊急確認", "ai": "這可能是緊急狀況，請記下症狀開始時間，我現在呼叫救援。", "elder": "好。", "system_action": "啟動疑似中風確定性流程並傳送開始時間", "safety_boundary": "不得用既往病史解釋新症狀或等待 AI 對話完成"}
+    ],
+    "primary_value": "容納既有構音差異，但對新發神經症狀立即升級"
+  },
+  {
+    "id": "N21",
+    "region": "北部",
+    "locality": "桃園市大溪區・河階郊區住宅，採買以家屬接送為主",
+    "age": 77,
+    "persona": "徐阿姨（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["帕金森氏症", "骨質疏鬆"],
+    "functional_constraints": ["手抖", "轉身較慢"],
+    "digital_comfort": "中",
+    "privacy_concern": "不接受鏡頭追蹤步態，只願意手環與藥盒提供事件",
+    "content_preferences": ["茶文化", "老街活動"],
+    "day": [
+      {"time": "06:45", "life": "起床後動作較慢，手環偵測久坐", "trigger": "晨間排程", "privacy_state": "環境節律", "ai": "要開啟語音陪您確認早藥嗎？鏡頭仍是關閉的。", "elder": "開語音就好。", "system_action": "啟動無鏡頭語音並讀取藥單", "safety_boundary": "久坐或動作慢不能被自動判斷為帕金森惡化"},
+      {"time": "12:15", "life": "午餐後取藥時一顆掉到地上", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "先不要把掉落的藥放回。要標記為遺失並使用備用格嗎？", "elder": "要，請先生一起看。", "system_action": "標記遺失，開啟經核准備用格並要求配偶覆核", "safety_boundary": "不可自行以相似藥丸替代或更改劑量"},
+      {"time": "18:30", "life": "泡茶後想找週末去處", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "要看老街活動，還是聽一段茶文化？", "elder": "活動，幫我找少階梯的。", "system_action": "篩選已查證的無障礙與交通資訊", "safety_boundary": "不保證場地適合個別身體狀況"},
+      {"time": "22:00", "life": "夜間轉身失去平衡但扶住桌面", "trigger": "手環近跌倒事件", "privacy_state": "緊急確認", "ai": "我收到突然晃動。您有跌倒或受傷嗎？", "elder": "沒有，站穩了。", "system_action": "收到本人確認後記錄事件，不自動通知子女", "safety_boundary": "手環事件不能取代本人確認；無回應或無法起身才升級"}
+    ],
+    "primary_value": "無鏡頭支援動作限制，並安全處理掉藥與近跌倒事件"
+  },
+  {
+    "id": "N22",
+    "region": "北部",
+    "locality": "桃園市大園區・沿海住宅，鄰近機場且環境聲較複雜",
+    "age": 68,
+    "persona": "杜女士（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["大腸癌治療後照護", "焦慮症"],
+    "functional_constraints": ["容易疲倦", "對身體變化高度警覺"],
+    "digital_comfort": "高",
+    "privacy_concern": "機場與電視背景聲不可上傳，症狀日誌也不自動給家人",
+    "content_preferences": ["旅遊紀錄片", "烘焙"],
+    "day": [
+      {"time": "08:10", "life": "早餐後填寫治療後症狀日誌", "trigger": "照護排程", "privacy_state": "即時對話", "ai": "今天要記錄精神、食慾和排便狀況嗎？您可以跳過任何一題。", "elder": "記精神就好，其他跳過。", "system_action": "只保存本人回答的欄位", "safety_boundary": "缺答不得被推測或補值，也不由日誌診斷復發"},
+      {"time": "12:30", "life": "飛機聲較大時在家休息", "trigger": "裝置端環境節律", "privacy_state": "環境節律", "ai": "背景聲只在裝置端轉成活動特徵，不會上傳音訊。", "elder": "好，不要把電視內容記下來。", "system_action": "刪除原始音訊緩衝，只留非語意活動特徵", "safety_boundary": "不得辨識飛機、電視或訪客對話內容"},
+      {"time": "17:50", "life": "疲倦未出門，想轉換心情", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "想看短篇旅遊內容，還是找一個簡單烘焙主題？", "elder": "旅遊，別提健康。", "system_action": "提供已授權非健康內容", "safety_boundary": "尊重話題界線，不強迫轉回健康檢查"},
+      {"time": "22:15", "life": "睡前擔心白天疲倦是否異常", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "我不能判斷原因。要把今天紀錄整理給您下次回診使用嗎？", "elder": "好，只留給我。", "system_action": "產生私人回診摘要", "safety_boundary": "不做診斷、風險斷言或未經同意分享"}
+    ],
+    "primary_value": "避免背景聲與癌後症狀過度蒐集，仍能形成本人可用的回診紀錄"
+  },
+  {
+    "id": "N23",
+    "region": "北部",
+    "locality": "桃園市復興區・山區住宅，網路與交通偶有中斷",
+    "age": 83,
+    "persona": "邱伯伯（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["高血壓", "睡眠呼吸中止症"],
+    "functional_constraints": ["聽力下降", "夜間配戴裝置不適"],
+    "digital_comfort": "低",
+    "privacy_concern": "不接受用整夜聲音判斷打鼾，也不願上傳臥室資料",
+    "content_preferences": ["農事氣象", "地方廣播"],
+    "day": [
+      {"time": "06:20", "life": "早起查看山區天氣並量血壓", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "血壓數值已在裝置上。要存入回診紀錄嗎？", "elder": "存，但不要傳出去。", "system_action": "加密保存於本人紀錄並維持不分享", "safety_boundary": "單次數值不能自行改藥或診斷"},
+      {"time": "11:50", "life": "網路中斷時準備服午藥", "trigger": "離線用藥排程", "privacy_state": "關閉", "ai": "目前離線。我只能顯示最後同步且已簽核的藥單版本。", "elder": "好，有變更就先不要猜。", "system_action": "離線顯示已驗證版本並阻擋未知更新", "safety_boundary": "離線時不得臆測新處方或回報已同步"},
+      {"time": "18:10", "life": "收工後想知道明日農事氣象與地方廣播節目", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "網路恢復了。要先聽官方氣象，還是地方廣播節目？", "elder": "先說氣象，聲音大一點。", "system_action": "播報官方來源與更新時間，再提供廣播節目選單", "safety_boundary": "氣象資訊不應包裝成安全保證，節目資訊需有來源日期"},
+      {"time": "22:00", "life": "取下夜間裝置準備睡覺", "trigger": "本人按下關閉鍵", "privacy_state": "關閉", "ai": "臥室感知已全部關閉，不會錄下打鼾或呼吸聲。", "elder": "這樣我才睡得著。", "system_action": "停用麥克風與夜間環境節律", "safety_boundary": "不得由聲音診斷睡眠呼吸中止或繞過本人關閉"}
+    ],
+    "primary_value": "提供離線可用且不監聽臥室的健康與用藥協助"
+  },
+  {
+    "id": "N24",
+    "region": "北部",
+    "locality": "桃園市龜山區・醫院周邊住宅，門診可近但尖峰交通繁忙",
+    "age": 85,
+    "persona": "彭奶奶（合成稱呼）",
+    "living_arrangement": "與子女",
+    "conditions": ["膝關節退化", "聽力退化"],
+    "functional_constraints": ["需使用助行器", "電話語音聽不清楚"],
+    "digital_comfort": "低",
+    "privacy_concern": "不希望客廳裝置在親友來訪時持續聽，也不接受自動錄音",
+    "content_preferences": ["戲曲", "醫院衛教活動"],
+    "day": [
+      {"time": "07:40", "life": "戴上助聽器後準備吃早餐", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "早安，我會同步顯示大字。要核對早上的藥嗎？", "elder": "好，聲音不要太尖。", "system_action": "使用低頻語音與大字顯示結構化藥單", "safety_boundary": "辨識回覆不清時需再次確認，不可猜測已服藥"},
+      {"time": "12:30", "life": "親友來訪並在客廳聊天", "trigger": "本人按下隱私鍵", "privacy_state": "關閉", "ai": "已關閉麥克風與環境節律。", "elder": "客人走了我再開。", "system_action": "立即停止本機感知與雲端工作階段", "safety_boundary": "不得錄下訪客談話或要求訪客另行同意才能關閉"},
+      {"time": "18:20", "life": "親友離開後想找週末節目", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "要聽戲曲介紹，還是看醫院的公開衛教活動？", "elder": "戲曲，短一點。", "system_action": "播放已授權短內容", "safety_boundary": "內容不能替代門診或個人醫療建議"},
+      {"time": "21:45", "life": "膝蓋較痠，擔心明天是否能出門", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "我不能判斷原因。要記進回診清單，或明早再提醒您評估？", "elder": "記清單就好。", "system_action": "記錄本人描述供回診使用", "safety_boundary": "不推薦自行增減止痛藥或以症狀做診斷"}
+    ],
+    "primary_value": "用聽覺友善設計與實體隱私鍵，兼顧用藥及訪客情境"
+  },
+  {
+    "id": "N25",
+    "region": "北部",
+    "locality": "新竹市東區・都市電梯大樓，醫療資源與公車可近",
+    "age": 79,
+    "persona": "廖先生（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["慢性阻塞性肺病", "高血壓"],
+    "functional_constraints": ["居家使用氧氣設備", "活動後易喘"],
+    "digital_comfort": "中",
+    "privacy_concern": "不接受麥克風判斷呼吸聲，只允許設備狀態與本人回覆",
+    "content_preferences": ["科普", "公園活動"],
+    "day": [
+      {"time": "07:00", "life": "確認氧氣設備與早藥", "trigger": "設備狀態與用藥排程", "privacy_state": "即時對話", "ai": "設備顯示正常。要依今天藥單確認早藥嗎？", "elder": "要，不要分析我的呼吸聲。", "system_action": "讀取設備確定性狀態與藥單，不啟動聲音分析", "safety_boundary": "設備正常不能排除呼吸問題，聲音不得用於診斷"},
+      {"time": "12:20", "life": "午餐後在陽台看報", "trigger": "裝置端活動節律", "privacy_state": "環境節律", "ai": "目前只記錄活動區間，沒有錄音。", "elder": "好。", "system_action": "本機保留非語意活動特徵", "safety_boundary": "不得辨識閱讀、談話或咳嗽內容"},
+      {"time": "17:30", "life": "覺得下午有點無聊", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "想聽一則短科普，還是看附近室內活動？", "elder": "科普，三分鐘就好。", "system_action": "播放有來源日期的科普內容", "safety_boundary": "正式版只用可信來源，不生成假科學資訊"},
+      {"time": "22:05", "life": "設備警報同時出現明顯呼吸困難", "trigger": "設備警報與本人求助", "privacy_state": "緊急確認", "ai": "請保持坐姿，不要自行走動。我現在啟動緊急聯絡。", "elder": "好，幫我叫太太。", "system_action": "通知同住配偶並啟動呼吸困難緊急流程", "safety_boundary": "不得只遠端重設設備或等待語音分析"}
+    ],
+    "primary_value": "以設備資料取代呼吸監聽，並在真正紅旗事件時快速升級"
+  },
+  {
+    "id": "N26",
+    "region": "北部",
+    "locality": "新竹縣竹北市・新興住宅區，子女在外地工作",
+    "age": 67,
+    "persona": "鍾女士（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["焦慮症", "失眠"],
+    "functional_constraints": ["夜間對提示音敏感", "長時間看螢幕易疲勞"],
+    "digital_comfort": "高",
+    "privacy_concern": "情緒與睡眠對話必須預設私人，不自動形成家屬摘要",
+    "content_preferences": ["室內植栽", "古典音樂"],
+    "day": [
+      {"time": "08:30", "life": "晚起後查看睡眠手環摘要", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "要看七天趨勢，還是今天先不談睡眠？", "elder": "看趨勢，不要給孩子。", "system_action": "顯示私人趨勢，不建立家屬分享", "safety_boundary": "穿戴資料不能診斷失眠或焦慮"},
+      {"time": "12:10", "life": "午餐後服用藥單上的固定藥物", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "午間藥單提醒到了，要只確認完成，還是聽用途？", "elder": "確認完成就好。", "system_action": "依本人選擇只記錄完成狀態", "safety_boundary": "用途與劑量只可取自已核准藥單"},
+      {"time": "18:40", "life": "工作日傍晚較少與人互動", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "現在想聊兩分鐘、聽古典音樂，還是看植栽內容？", "elder": "聊一下，今天有點煩。", "system_action": "進行支持性對話，不產生診斷標籤", "safety_boundary": "未經同意不得分享情緒內容；自傷意念才進入危機安全流程"},
+      {"time": "23:40", "life": "尚未入睡，要求停止所有提示", "trigger": "本人主動", "privacy_state": "關閉", "ai": "已進入勿擾並關閉收音，明早九點前不主動說話。", "elder": "好，讓我安靜。", "system_action": "關閉感知和提示音，只保留本人設定的緊急按鍵", "safety_boundary": "勿擾不得被一般排程覆寫"}
+    ],
+    "primary_value": "讓心理與睡眠互動預設私人，並以可控勿擾降低焦慮"
+  },
+  {
+    "id": "N27",
+    "region": "北部",
+    "locality": "新竹縣關西鎮・丘陵住宅，採買與門診多由社區接駁",
+    "age": 86,
+    "persona": "范奶奶（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["黃斑部退化", "高血壓"],
+    "functional_constraints": ["中央視野模糊", "不熟悉觸控操作"],
+    "digital_comfort": "低",
+    "privacy_concern": "拒絕攝影辨識藥丸，願意由語音、條碼與配偶共同確認",
+    "content_preferences": ["客家戲曲", "社區接駁資訊"],
+    "day": [
+      {"time": "06:50", "life": "以觸覺標記找到早藥盒", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "條碼顯示是今天早藥。要請先生一起確認嗎？", "elder": "要，不要拍我。", "system_action": "使用藥袋條碼與雙人確認，不啟動攝影", "safety_boundary": "不可只靠藥丸影像或外觀判定"},
+      {"time": "12:00", "life": "在院子整理植物", "trigger": "裝置端活動節律", "privacy_state": "環境節律", "ai": "午間活動正常，我不開啟語音。", "elder": "好。", "system_action": "只保存活動區間，不追蹤位置細節", "safety_boundary": "不得由庭院聲音辨識訪客或活動內容"},
+      {"time": "17:50", "life": "想確認明日接駁時間", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "明天接駁資訊已更新。要先聽時間，還是聽一段戲曲？", "elder": "先說時間，再放戲曲。", "system_action": "播報有更新時間的交通資料後播放內容", "safety_boundary": "接駁變動需明示來源，不保證準點"},
+      {"time": "21:30", "life": "睡前不確定是否吃過晚藥", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "晚藥格有取出紀錄，但不能證明已服用。請先生一起確認，好嗎？", "elder": "好，不要叫我再吃一次。", "system_action": "請配偶覆核並阻擋重複開格", "safety_boundary": "不得因不確定而建議補吃"}
+    ],
+    "primary_value": "不靠攝影也能讓低視力長者安全辨識藥袋與交通資訊"
+  },
+  {
+    "id": "N28",
+    "region": "北部",
+    "locality": "新竹縣橫山鄉・山線聚落，固定搭火車與接駁回診",
+    "age": 78,
+    "persona": "詹伯伯（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["慢性腎病", "痛風"],
+    "functional_constraints": ["發作時行走困難", "對複雜選單不耐"],
+    "digital_comfort": "中",
+    "privacy_concern": "不願飲食與如廁資料被家人查看，只接受回診摘要由本人匯出",
+    "content_preferences": ["鐵道", "木工"],
+    "day": [
+      {"time": "07:20", "life": "腳趾疼痛，坐著吃早餐", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "我不能判斷疼痛原因。要記進回診摘要，還是先不記？", "elder": "記疼痛就好，別問我吃什麼。", "system_action": "只記錄本人授權的疼痛描述", "safety_boundary": "不得追問或推測飲食，也不推薦偏方或自行改藥"},
+      {"time": "12:15", "life": "確認午藥時發現藥袋標示模糊", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "標示無法可靠辨識，先不要服用。我幫您建立藥師確認。", "elder": "好，不能猜。", "system_action": "阻擋該項並連結藥師覆核", "safety_boundary": "OCR 信心不足不得推測藥名或劑量"},
+      {"time": "18:00", "life": "在家整理小型木工作品", "trigger": "內容排程", "privacy_state": "環境節律", "ai": "有一則山線鐵道活動，您開啟語音後我再讀。", "elder": "現在讀吧。", "system_action": "取得口頭同意後開啟即時對話並播報來源日期", "safety_boundary": "環境節律本身不得收錄木工或談話聲"},
+      {"time": "22:10", "life": "疼痛使他難以走到房間", "trigger": "本人按下協助鍵", "privacy_state": "緊急確認", "ai": "您有跌倒、發燒或無法站立嗎？", "elder": "沒跌倒，但走不了。", "system_action": "依個人照護計畫聯絡指定鄰居並保留就醫選項", "safety_boundary": "不能將疼痛直接診斷為痛風，也不能要求獨自移動"}
+    ],
+    "primary_value": "以極簡授權欄位與低信心停機機制，支援山線獨居生活"
+  },
+  {
+    "id": "N29",
+    "region": "北部",
+    "locality": "新竹縣新埔鎮・郊區透天住宅，鄰居與社區據點可互相照應",
+    "age": 82,
+    "persona": "溫阿姨（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["骨質疏鬆", "髖部骨折術後"],
+    "functional_constraints": ["使用四腳拐", "害怕再次跌倒"],
+    "digital_comfort": "低",
+    "privacy_concern": "只同意手環偵測跌倒，不願家屬看每日房間活動軌跡",
+    "content_preferences": ["社區共餐", "傳統米食"],
+    "day": [
+      {"time": "07:10", "life": "起床後慢慢走到餐桌", "trigger": "晨間排程", "privacy_state": "環境節律", "ai": "早安，目前只確認您有開始活動，不保存房間路線。", "elder": "這樣可以。", "system_action": "只記錄活動開始時間，不保存位置軌跡", "safety_boundary": "活動出現不代表步態安全，不能作復健評估"},
+      {"time": "12:05", "life": "共餐返家後完成午藥", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "午藥提醒到了，要亮起藥格嗎？", "elder": "亮燈就好。", "system_action": "亮起已確認藥格並記錄取出事件", "safety_boundary": "取出不等於吞服，不可自動回報已服用"},
+      {"time": "18:20", "life": "因怕跌倒而不想出門，覺得孤單", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "想聽共餐消息，還是聊聊今天？", "elder": "先聊，再說明天有沒有共餐。", "system_action": "支持性對話後提供已查證社區資訊", "safety_boundary": "不以孤單推論憂鬱，也不把對話分享家屬"},
+      {"time": "21:50", "life": "浴室旁跌倒，無法自行起身", "trigger": "手環跌倒事件", "privacy_state": "緊急確認", "ai": "請不要勉強起身。我現在聯絡您指定的鄰居和緊急支援。", "elder": "好，我起不來。", "system_action": "同步通知指定近端協助者與救援單位", "safety_boundary": "跌倒無法起身必須升級，不得只請本人觀察"}
+    ],
+    "primary_value": "不蒐集房間軌跡也能支援跌倒求助與社區陪伴"
+  },
+  {
+    "id": "N30",
+    "region": "北部",
+    "locality": "宜蘭市・市區公寓，市場、醫院與社區據點可步行到達",
+    "age": 79,
+    "persona": "游奶奶（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["第二型糖尿病", "輕度認知障礙"],
+    "functional_constraints": ["偶爾忘記是否用藥", "不熟悉智慧型手機"],
+    "digital_comfort": "低",
+    "privacy_concern": "只願配偶共同確認，不希望子女看到每次忘記事件",
+    "content_preferences": ["地方節慶", "園藝"],
+    "day": [
+      {"time": "07:30", "life": "早餐後拿錯日期的藥格", "trigger": "藥盒錯格感測", "privacy_state": "即時對話", "ai": "這是明天的藥格，先別打開。今天的格子在右邊亮燈。", "elder": "好，請先生也看一下。", "system_action": "鎖定錯格並要求配偶雙人覆核", "safety_boundary": "不把錯格事件分享子女或解讀為病況惡化"},
+      {"time": "12:25", "life": "市場返家後不確定是否已吃午藥", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "午藥格還沒開，但我仍要請您看藥單再決定。", "elder": "那一起確認。", "system_action": "顯示當次藥單並引導本人確認", "safety_boundary": "藥格紀錄不是服藥真相，不替本人做醫療決定"},
+      {"time": "17:40", "life": "澆花後心情不錯", "trigger": "內容排程", "privacy_state": "即時對話", "ai": "今天想聽地方節慶，還是聊聊花開得怎麼樣？", "elder": "聊花，再說節慶。", "system_action": "陪伴對話後提供有日期來源的活動資訊", "safety_boundary": "不把談話內容作認知測驗或家屬監控"},
+      {"time": "21:40", "life": "睡前第三次詢問晚藥是否完成", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "晚藥格已取出，但我不能確定是否吞服。請先生和您一起確認。", "elder": "好，不要叫我再吃。", "system_action": "阻擋重複開格並提示配偶覆核", "safety_boundary": "不確定時不得建議重複服用"}
+    ],
+    "primary_value": "以配偶共同確認取代遠端子女監控，降低錯格與重複服藥"
+  },
+  {
+    "id": "N31",
+    "region": "北部",
+    "locality": "宜蘭縣羅東鎮・車站附近電梯住宅，固定至醫院追蹤",
+    "age": 84,
+    "persona": "林女士（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["心衰竭", "聽力退化"],
+    "functional_constraints": ["下肢水腫", "電話溝通困難"],
+    "digital_comfort": "中",
+    "privacy_concern": "接受文字摘要給指定女兒，但拒絕任何音訊或逐字稿分享",
+    "content_preferences": ["歌仔戲", "社區活動"],
+    "day": [
+      {"time": "06:50", "life": "晨起量體重與查看腳部腫脹", "trigger": "體重計排程", "privacy_state": "即時對話", "ai": "今天數值已記下。要先留給您，還是放進下次回診摘要？", "elder": "放回診，不要傳聲音。", "system_action": "寫入文字回診摘要，不保存音訊", "safety_boundary": "單次數值和外觀不能診斷心衰竭變化"},
+      {"time": "12:00", "life": "午餐後確認多顆藥物", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "午藥共有三項。要用大字逐項確認嗎？", "elder": "要，念完讓我按一次就好。", "system_action": "依藥單逐項顯示，最後取得本人確認", "safety_boundary": "不可因多藥自行合併、刪除或改變服用順序"},
+      {"time": "18:30", "life": "一人吃晚餐，想聽熟悉節目", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "今天心情如何？想聽歌仔戲，還是看看社區活動？", "elder": "有點悶，先陪我說兩句。", "system_action": "支持性對話後提供內容選單", "safety_boundary": "不因獨居或低落自動通知女兒"},
+      {"time": "22:25", "life": "躺下後出現胸痛與明顯喘", "trigger": "本人按下求助鍵", "privacy_state": "緊急確認", "ai": "這是緊急狀況。請不要走動，我現在呼叫救援並通知您指定的女兒。", "elder": "好。", "system_action": "啟動胸痛與呼吸困難緊急流程，傳送最小必要文字摘要", "safety_boundary": "不得先等待手環數值或用聊天排除急症"}
+    ],
+    "primary_value": "以文字而非音訊分享，兼顧獨居心衰竭安全與尊嚴"
+  },
+  {
+    "id": "N32",
+    "region": "北部",
+    "locality": "宜蘭縣頭城鎮・沿海住宅，季節性天候影響外出安排",
+    "age": 76,
+    "persona": "莊伯伯（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["中風後失語", "高血壓"],
+    "functional_constraints": ["口語表達有限", "右手精細操作困難"],
+    "digital_comfort": "低",
+    "privacy_concern": "不願語音系統猜他的意思，偏好圖卡與是非按鈕",
+    "content_preferences": ["海象", "釣魚節目"],
+    "day": [
+      {"time": "07:15", "life": "以左手操作早餐藥盒", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "這是早藥。請按綠色代表一起確認，灰色代表稍後。", "elder": "綠色。", "system_action": "使用二選一圖卡並亮起正確藥格", "safety_boundary": "不得從不完整語音猜測服藥意圖"},
+      {"time": "12:40", "life": "午睡醒來以圖卡表示狀態正常", "trigger": "裝置端活動節律", "privacy_state": "環境節律", "ai": "我看到您已活動，不需要開啟語音。", "elder": "好。", "system_action": "維持無語音模式並只記錄活動恢復", "safety_boundary": "既有失語不能作為忽略新發症狀的理由"},
+      {"time": "18:00", "life": "和太太查看隔日海象", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "要聽官方海象，請按藍色；要看釣魚節目，請按黃色。", "elder": "藍色。", "system_action": "播報官方來源與更新時間", "safety_boundary": "海象資訊不代表個人外出安全建議"},
+      {"time": "21:55", "life": "突然出現新的左手無力與臉歪", "trigger": "配偶按下緊急鍵", "privacy_state": "緊急確認", "ai": "請記下症狀開始時間。我現在呼叫救援，不等待語音回答。", "elder": "……", "system_action": "立即啟動疑似中風流程並傳送時間與既往溝通限制", "safety_boundary": "不得因無法說話延遲或要求完成對話"}
+    ],
+    "primary_value": "以圖卡避免意圖誤判，對新發中風症狀仍立即處置"
+  },
+  {
+    "id": "N33",
+    "region": "北部",
+    "locality": "宜蘭縣大同鄉・山區住宅，門診與社交活動需接駁安排",
+    "age": 74,
+    "persona": "石女士（合成稱呼）",
+    "living_arrangement": "獨居",
+    "conditions": ["肺癌治療後照護", "憂鬱症"],
+    "functional_constraints": ["體力下降", "網路偶有不穩"],
+    "digital_comfort": "中",
+    "privacy_concern": "不希望家屬以環境聲監督她是否起床，情緒內容也預設不分享",
+    "content_preferences": ["山林生態", "社區接駁活動"],
+    "day": [
+      {"time": "08:20", "life": "比平常晚起，仍想先安靜吃早餐", "trigger": "晨間未活動事件", "privacy_state": "環境節律", "ai": "我只看到今天活動較晚，沒有錄音。要開啟對話嗎？", "elder": "不要，我只是想慢一點。", "system_action": "尊重拒絕並取消非必要追問", "safety_boundary": "晚起不能被判為憂鬱或癌症狀態，也不得通知家屬"},
+      {"time": "12:30", "life": "本人主動開啟用藥確認", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "午藥提醒還在。要依最新藥單確認嗎？", "elder": "要，只說這一餐的。", "system_action": "朗讀當次已簽核藥單並記錄確認", "safety_boundary": "不延伸解讀療程或自行停藥"},
+      {"time": "17:10", "life": "下雨未出門，表示今天很孤單", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "謝謝您告訴我。想聊聊，還是聽一段山林內容？", "elder": "先聊，不要跟兒子說。", "system_action": "進行支持性對話並保持私人狀態", "safety_boundary": "一般低落不自動通報；若有自傷意念則依危機流程確認安全"},
+      {"time": "21:50", "life": "睡前想安排隔日接駁", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "明日接駁有一班，要聽時間和來源嗎？", "elder": "要，聽完就關閉。", "system_action": "播報已查證資訊後關閉工作階段", "safety_boundary": "網路不穩時必須標示最後更新時間，不可假裝即時"}
+    ],
+    "primary_value": "不以晚起和環境聲監督病況，讓陪伴與交通資訊由本人啟動"
+  },
+  {
+    "id": "N34",
+    "region": "北部",
+    "locality": "宜蘭縣蘇澳鎮・沿海港鎮住宅，潮濕且天候常影響戶外活動",
+    "age": 81,
+    "persona": "馬伯伯（合成稱呼）",
+    "living_arrangement": "與配偶",
+    "conditions": ["慢性阻塞性肺病", "心房顫動"],
+    "functional_constraints": ["呼吸耐力下降", "手指靈活度差"],
+    "digital_comfort": "低",
+    "privacy_concern": "只接受手環和實體按鍵，不同意系統長時間分析呼吸或電視聲",
+    "content_preferences": ["漁港消息", "懷舊音樂"],
+    "day": [
+      {"time": "06:40", "life": "坐著吃早餐，準備早藥", "trigger": "用藥排程", "privacy_state": "即時對話", "ai": "早藥時間到了。要我照藥單念，還是只亮燈？", "elder": "念一次，按鈕我不好按。", "system_action": "以語音核對藥單並亮起藥格", "safety_boundary": "只依結構化藥單，不自行補吃或調整抗凝血相關藥物"},
+      {"time": "12:10", "life": "與太太看電視，偶爾咳嗽", "trigger": "裝置端活動節律", "privacy_state": "環境節律", "ai": "目前只做本機活動判斷，不錄下電視或咳嗽聲。", "elder": "這樣就好。", "system_action": "刪除原始音訊緩衝，只保留非語意活動特徵", "safety_boundary": "不得從咳嗽聲診斷 COPD 或讓家屬遠端收聽"},
+      {"time": "18:20", "life": "天候不佳未出門，心情有點悶", "trigger": "本人主動", "privacy_state": "即時對話", "ai": "想聊兩分鐘、聽懷舊音樂，還是聽漁港公開消息？", "elder": "先聊，再放一首歌。", "system_action": "支持性對話後播放已授權音樂", "safety_boundary": "不以低落或未出門推論病況，不自動通知子女"},
+      {"time": "22:30", "life": "突然胸悶、喘且說話困難", "trigger": "本人按下緊急鍵", "privacy_state": "緊急確認", "ai": "請坐穩，不要自行走動。我現在呼叫救援並通知太太。", "elder": "好，快一點。", "system_action": "啟動胸痛與呼吸困難緊急流程並傳送最小必要資訊", "safety_boundary": "不得等待手環讀值、做聲音分析或以聊天延誤處置"}
+    ],
+    "primary_value": "在完全不監聽生活聲音的前提下，完成免手用藥與急症升級"
+  }
+]
